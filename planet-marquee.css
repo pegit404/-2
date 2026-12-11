@@ -1,5 +1,37 @@
 /* 導覽列星球跑馬燈 + 兩側星海 */
- ... /* 兩側星海背景（往中間淡出） */
+
+/* 跑道：鋪滿整條導覽列，放在選單背後 */
+nav.secnav .planet-run{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:0;
+  pointer-events:none;
+}
+nav.secnav>*:not(.planet-run){ position:relative; z-index:1; }
+
+/* 星球：一次一顆，從左飛到右，6 顆輪流後循環 */
+.planet-run img{
+  position:absolute;
+  top:50%;
+  left:0;
+  z-index:1;
+  height:52px;             /* 星球大小 */
+  width:auto;
+  opacity:0;
+  animation:planetFly 42s linear infinite;          /* 42s = 7秒 × 6顆 */
+  animation-delay:calc(var(--i) * 7s);               /* 每顆輪流出發 */
+}
+.planet-run img.big{ height:60px; }                  /* 木星大一點 */
+
+@keyframes planetFly{
+  0%      { left:0;    transform:translate(-100%,-50%) rotate(0deg);  opacity:1; }
+  16.66%  { left:100%; transform:translate(0,-50%)     rotate(25deg); opacity:1; }
+  16.67%,
+  100%    { left:100%; transform:translate(0,-50%);  opacity:0; }
+}
+
+/* 兩側星海背景（往中間淡出） */
 .planet-run::before,.planet-run::after{
   content:'';position:absolute;inset:0;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 18%,transparent 38%,transparent 62%,#000 82%,#000 100%);
@@ -15,7 +47,7 @@
     radial-gradient(1px 1px at 34px 58px,#fff 50%,transparent 51%);
   background-size:190px 66px;
   opacity:.75;
-  animation:starDriftA 24s linear infinite;                  /* 遠的星星：慢慢往右漂 */
+  animation:starDriftA 24s linear infinite;          /* 遠的星星：慢慢往右漂 */
 }
 .planet-run::after{
   background-image:
@@ -26,13 +58,16 @@
     radial-gradient(1px 1px at 250px 60px,#fff 50%,transparent 51%);
   background-size:270px 66px;
   background-position:60px 0;
-  animation:starTwinkle 3.5s ease-in-out infinite alternate,  /* 星星閃爍 */
-            starDriftB 18s linear infinite;                  /* 近的星星：漂得快一點 */
+  animation:starTwinkle 3.5s ease-in-out infinite alternate,   /* 星星閃爍 */
+            starDriftB 18s linear infinite;                    /* 近的星星：漂得快一點 */
 }
 @keyframes starTwinkle{ from{opacity:.25} to{opacity:.95} }
 @keyframes starDriftA{ from{background-position:0 0}    to{background-position:190px 0} }
 @keyframes starDriftB{ from{background-position:60px 0} to{background-position:330px 0} }
+
+/* 有開啟「減少動態效果」的使用者就不播放 */
 @media (prefers-reduced-motion: reduce){
+  .planet-run img{ animation:none; }
   .planet-run::before,.planet-run::after{ animation:none; }
   .planet-run::after{ opacity:.6; }
 }
