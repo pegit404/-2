@@ -26,7 +26,12 @@ body{overflow-x:clip}
 #features>.lf-bg{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-1;overflow:hidden;background:#070a24}
 #features>.lf-bg canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 #features .hd h2{color:#fff}
-#features .hd p{color:#b7c0e8}
+#features .hd p,#features .fd-cap{color:#dbe1ff}
+/* 光束背景上的文字：後面墊一層深色柔邊，光束經過時不會蓋過字 */
+#features .hd,#features .fd-cap{position:relative}
+#features .hd::before,#features .fd-cap::before{content:"";position:absolute;inset:-70px calc(50% - min(50vw,470px));z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(7,10,36,.66),rgba(7,10,36,.6) 35%,rgba(7,10,36,.34) 62%,rgba(7,10,36,.1) 84%,transparent)}
+#features .fd-cap::before{inset:-40px calc(50% - min(50vw,340px))}
+#features .hd h2,#features .hd p,#features .hd .no,#features .fd-cap{text-shadow:0 0 10px #070a24,0 0 5px #070a24,0 0 2px #070a24}
 img{max-width:100%}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg2),var(--bg) 70%);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}

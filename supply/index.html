@@ -254,7 +254,7 @@ function route(){
   for(const x of VIEWS)$('v-'+x).hidden=x!==v;
   for(const a of document.querySelectorAll('.tabs a'))a.setAttribute('aria-current',a.dataset.v===v?'page':'false');
   if(v!=='play'&&state==='play')pause();
-  if(v==='hangar'&&!$('garage').src)$('garage').src='garage.html';
+  if(v==='hangar'&&!$('garage').src)$('garage').src='garage.html#embed';
   if(v==='play')size();
 }
 addEventListener('hashchange',route);

@@ -6,7 +6,7 @@ if(steps&&!steps.querySelector(':scope>.lf-bg')){
  document.head.appendChild(css);
  var d=document.createElement('div');d.className='lf-bg';d.setAttribute('aria-hidden','true');d.appendChild(document.createElement('canvas'));steps.insertBefore(d,steps.firstChild);
 }
-document.querySelectorAll('#features>.lf-bg,#steps>.lf-bg').forEach(init);
+document.querySelectorAll('#steps>.lf-bg').forEach(init);
 function init(container){
 var canvas=container.querySelector('canvas');if(!canvas)return;
 var MAX_LAYERS=8,MAX_COLORS=4,INTRO_SECONDS=2.2;

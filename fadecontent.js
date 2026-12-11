@@ -10,7 +10,7 @@ document.head.appendChild(css);
 var D=1500,STAG=140,EASE='cubic-bezier(.22,.61,.36,1)',secs=[],hold=false;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(hold)return;if(e.isIntersecting)play(e.target);else reset(e.target)})},{rootMargin:'0px 0px -10% 0px',threshold:0});
 function kids(sec){return Array.prototype.filter.call(sec.children,function(c){
-  if(c.matches('.lf-bg,.as-bg,[role="dialog"],[hidden],script,style,template'))return false;
+  if(c.matches('.lf-bg,.as-bg,.dg-bg,[role="dialog"],[hidden],script,style,template'))return false;
   var cs=getComputedStyle(c);return cs.display!=='none'&&cs.position!=='fixed'})}
 function reset(sec){(sec._fc||[]).forEach(function(c){if(c._fa){c._fa.cancel();c._fa=null}c.classList.add('fc-wait')})}
 function play(sec){(sec._fc||[]).forEach(function(c,i){if(c._fa)c._fa.cancel();

@@ -8,6 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxkZWZzPjxjbGlwUGF0aCBpZD0iY0IiPjxjaXJjbGUgY3g9IjExMCIgY3k9IjExMCIgcj0iNzIiLz48L2NsaXBQYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiByeD0iMjMwIiBmaWxsPSIjMTExMTExIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUyLDE1Mikgc2NhbGUoMy4yMzYpIj48cGF0aCBkPSJNMTQsNDggTDE0LDE0IEw0OCwxNCBNMTcyLDE0IEwyMDYsMTQgTDIwNiw0OCBNMjA2LDE3MiBMMjA2LDIwNiBMMTcyLDIwNiBNNDgsMjA2IEwxNCwyMDYgTDE0LDE3MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZENjBBIiBzdHJva2Utd2lkdGg9IjkiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTIyIDExMCAxMTApIj48ZWxsaXBzZSBjeD0iMTEwIiBjeT0iMTEwIiByeD0iMTAwIiByeT0iMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRDYwQSIgc3Ryb2tlLXdpZHRoPSI3Ii8+PC9nPgo8Y2lyY2xlIGN4PSIxMTAiIGN5PSIxMTAiIHI9IjcyIiBmaWxsPSIjRkZENjBBIi8+CjxnIGNsaXAtcGF0aD0idXJsKCNjQikiPjxnIHRyYW5zZm9ybT0icm90YXRlKC0yMiAxMTAgMTEwKSI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjExMCIgcng9IjEwMCIgcnk9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyQjJCMkIiIHN0cm9rZS13aWR0aD0iNyIvPjwvZz48L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExNiw5Nikgcm90YXRlKDQwKSBzY2FsZSgyLjEpIj4KPHBhdGggZD0iTTAsLTIyIEM4LC0xNCAxMCwtMiA4LDEyIEwtOCwxMiBDLTEwLC0yIC04LC0xNCAwLC0yMiBaIE0tOCwzIEwtMTUsMTYgTC04LDEyIFogTTgsMyBMMTUsMTYgTDgsMTIgWiBNLTQsMTIgTDAsMjEgTDQsMTIgWiIgZmlsbD0iIzJCMkIyQiIgc3Ryb2tlPSIjRkZENjBBIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIwIiBjeT0iLTUiIHI9IjMuNiIgZmlsbD0iI0ZGRDYwQSIvPgo8L2c+PC9nPjwvc3ZnPg==">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
+<script>if(location.hash==='#embed')document.documentElement.classList.add('embed')</script>
 <style>
 /* VOICE 機庫控制台的冷靜介面 / IDEA 7 號機庫的改裝工位 / PICTURE 中央可旋轉的 SVG 火箭與機械臂
    COLOUR 深色面板、改裝綠、警示黃 / TYPE Noto Sans TC / LAYOUT 左零件、中預覽、右清單 */
@@ -114,6 +115,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .mid{grid-column:1/-1}#view{min-height:440px}
 }
 @media (min-width:801px) and (max-width:1200px){.app{grid-template-columns:256px minmax(0,1fr) 250px}}
+/* 單獨開啟或在預覽畫面裡：整個改裝台至少填滿螢幕，背景圖等比放大貼合，不露黑邊 */
+html{min-height:100vh}
+@media (min-width:801px){html:not(.embed) .app{box-sizing:border-box;min-height:max(640px,100vh)}}
 /* 觸控尺寸：手機與平板共用 */
 @media (max-width:1200px),(pointer:coarse){
  .left{grid-template-columns:42px minmax(0,1fr)}.cat,.ib{width:42px;height:42px}.dd{min-height:42px}.dd select{min-height:40px}
@@ -288,7 +292,9 @@ function init2d(){
 <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="${shade(c.a,-.5)}"/><stop offset=".4" stop-color="${shade(c.a,.25)}"/><stop offset="1" stop-color="${shade(c.a,-.55)}"/></linearGradient>
 <linearGradient id="gD" x1="0" x2="1"><stop offset="0" stop-color="#0d111b"/><stop offset=".45" stop-color="#4a5468"/><stop offset="1" stop-color="#0d111b"/></linearGradient>`;
   return{defs,body:out.join(''),len}}
- function armSVG(A){const bx=A.base[0]*W,by=A.base[1]*H,tx=A.tip[0]*W,ty=A.tip[1]*H,L1=A.L[0]*H,L2=A.L[1]*H;
+ function armSVG(A){const bx=Math.min(W-18,Math.max(18,A.base[0]*W)),by=Math.min(H-18,Math.max(18,A.base[1]*H)),tx=A.tip[0]*W,ty=A.tip[1]*H,
+  /* 臂長同時看寬與高，手肘才不會被畫面邊緣切掉；要伸到遠處時再加長 */
+  ls=Math.min(H,Math.max(W/1.45,Math.hypot(tx-bx,ty-by)*1.03/(A.L[0]+A.L[1]))),L1=A.L[0]*ls,L2=A.L[1]*ls;
   let dx=tx-bx,dy=ty-by,d=Math.min(Math.hypot(dx,dy),L1+L2-1);const ang=Math.atan2(dy,dx);
   const a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(L1*L1-a*a,0));
   const ex=bx+Math.cos(ang)*a-Math.sin(ang)*h*A.bend,ey=by+Math.sin(ang)*a+Math.cos(ang)*h*A.bend;
