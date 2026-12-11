@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推進號・火箭補給站</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxkZWZzPjxjbGlwUGF0aCBpZD0iY0IiPjxjaXJjbGUgY3g9IjExMCIgY3k9IjExMCIgcj0iNzIiLz48L2NsaXBQYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiByeD0iMjMwIiBmaWxsPSIjMTExMTExIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUyLDE1Mikgc2NhbGUoMy4yMzYpIj48cGF0aCBkPSJNMTQsNDggTDE0LDE0IEw0OCwxNCBNMTcyLDE0IEwyMDYsMTQgTDIwNiw0OCBNMjA2LDE3MiBMMjA2LDIwNiBMMTcyLDIwNiBNNDgsMjA2IEwxNCwyMDYgTDE0LDE3MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZENjBBIiBzdHJva2Utd2lkdGg9IjkiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTIyIDExMCAxMTApIj48ZWxsaXBzZSBjeD0iMTEwIiBjeT0iMTEwIiByeD0iMTAwIiByeT0iMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRDYwQSIgc3Ryb2tlLXdpZHRoPSI3Ii8+PC9nPgo8Y2lyY2xlIGN4PSIxMTAiIGN5PSIxMTAiIHI9IjcyIiBmaWxsPSIjRkZENjBBIi8+CjxnIGNsaXAtcGF0aD0idXJsKCNjQikiPjxnIHRyYW5zZm9ybT0icm90YXRlKC0yMiAxMTAgMTEwKSI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjExMCIgcng9IjEwMCIgcnk9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyQjJCMkIiIHN0cm9rZS13aWR0aD0iNyIvPjwvZz48L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExNiw5Nikgcm90YXRlKDQwKSBzY2FsZSgyLjEpIj4KPHBhdGggZD0iTTAsLTIyIEM4LC0xNCAxMCwtMiA4LDEyIEwtOCwxMiBDLTEwLC0yIC04LC0xNCAwLC0yMiBaIE0tOCwzIEwtMTUsMTYgTC04LDEyIFogTTgsMyBMMTUsMTYgTDgsMTIgWiBNLTQsMTIgTDAsMjEgTDQsMTIgWiIgZmlsbD0iIzJCMkIyQiIgc3Ryb2tlPSIjRkZENjBBIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIwIiBjeT0iLTUiIHI9IjMuNiIgZmlsbD0iI0ZGRDYwQSIvPgo8L2c+PC9nPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"></noscript>
+<style>
+/* VOICE: 推進號機庫控制台：冷靜的深色面板，任務完成時亮起改裝綠
+   IDEA: 7 號機庫的作業系統：任務板補給燃料，機庫改裝火箭，發射場出任務
+   PICTURE: 發射場遊戲畫面，火箭外型與數據跟著機庫改裝即時改變
+   COLOUR and TYPE: 機庫背景照、深藍黑面板、改裝綠 #46d86a、警示黃 #f2c230；Noto Sans TC
+   LAYOUT: 頂部標題與資源，分頁切換：發射任務／7 號機庫／自律任務板 */
+:root{color-scheme:dark;--pn:rgba(9,13,22,.9);--pn2:rgba(16,22,34,.94);--ln:#2a3447;--ln2:#3a465d;--ink:#e6ebf5;--mute:#8a95ab;--gr:#46d86a;--yl:#f2c230;--bl:#2f6ea6;--bl2:#3f8bd0;--rd:#ff6b5a;--fuel:#ff7a2e;--part:#9aa6b3;--cell:#39d0e0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--ink);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;background:linear-gradient(rgba(4,7,14,.6),rgba(4,7,14,.82)),url(hangar.webp) center 40%/cover fixed no-repeat #04060c;min-height:100vh;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:16px 14px 8px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.1;font-weight:900}
+::placeholder{color:#97a2b8;opacity:1}
+h1 small{display:block;font-size:13px;font-weight:500;color:#cdd5e4;margin-bottom:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--pn);border:1px solid var(--ln);padding:4px 12px;min-width:84px}
+.chip small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.chip b{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.f b{color:var(--yl)}
+.ghud{position:absolute;top:8px;right:8px;display:flex;gap:4px;pointer-events:none}
+.ghud .chip{min-width:0;padding:2px 10px;background:rgba(9,13,22,.82)}
+.ghud .chip b{font-size:17px}
+@media(max-width:420px){.ghud .chip{padding:2px 8px}.ghud .chip b{font-size:15px}}.chip.d b{color:var(--gr)}
+.tabs{max-width:1240px;margin:0 auto;padding:0 14px;display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 18px;background:var(--pn2);border:1px solid var(--ln);border-bottom:0;color:var(--mute);text-decoration:none;font-weight:700}
+.tabs a[aria-current=page]{background:var(--bl);border-color:var(--bl2);color:#fff}
+.tabs a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--yl);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:0 14px 32px}
+.view{border-top:2px solid var(--bl2);padding-top:14px}
+.view[hidden]{display:none}
+.col{max-width:540px;margin:0 auto}
+.route{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px;scroll-snap-type:x mandatory}
+.st{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:70px;padding:6px 4px;background:var(--pn2);border:1px solid var(--ln);color:var(--ink);font:inherit;font-size:14px;line-height:1.25;cursor:pointer;min-height:44px}
+.st .dot{width:22px;height:22px;border-radius:50%;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25)}
+.st small{font-size:13px;color:var(--mute)}
+.st[aria-current=true]{border-color:var(--bl2);background:#13263d}
+.st.locked{opacity:.5}.st.locked .dot{filter:grayscale(1)}.st.locked small{color:var(--rd)}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.r{background:var(--pn);border:1px solid var(--ln);padding:6px 10px}
+.r div{display:flex;justify-content:space-between;font-size:14px;font-weight:700;line-height:1.3}
+.r span{font-variant-numeric:tabular-nums;color:var(--mute)}
+.meter{height:6px;background:#1b2436;margin-top:5px}
+.meter i{display:block;height:100%;width:0;transition:width .2s}
+.r.done{border-color:var(--gr)}
+.board{position:relative;aspect-ratio:5/7;overflow:hidden;touch-action:none;border:1px solid var(--ln2);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,9,16,.72);text-align:center;padding:24px}
+.ov[hidden]{display:none}
+.ov h2{margin:0;font-size:clamp(24px,6vw,32px);line-height:1.15;text-wrap:balance}
+.ov p{margin:0;max-width:32ch;color:#cdd5e4}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;cursor:pointer}
+.go{background:#1d4f2a;border:1px solid var(--gr);color:#fff;font-weight:700;font-size:17px;min-height:46px;padding:6px 24px}
+.alt{background:#1a2232;border:1px solid var(--ln2);color:var(--ink);min-height:46px;padding:6px 18px}
+button[hidden]{display:none}
+.buff{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.buff span{background:var(--pn);border:1px solid var(--ln);padding:3px 10px;color:var(--mute)}
+.buff b{color:var(--gr);font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bar p{margin:0;color:var(--mute);font-size:13px}
+.pb{background:var(--pn2);border:1px solid var(--ln2);color:var(--ink);min-height:44px;padding:0 18px}
+.pad{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pad button{background:var(--bl);border:1px solid var(--bl2);color:#fff;font-size:22px;min-height:60px;user-select:none;-webkit-user-select:none}
+.pad button:active{background:var(--bl2)}
+#garage{display:block;width:100%;height:700px;border:0;background:transparent}
+.note{color:var(--mute);font-size:13px;margin:8px 0 0}
+.tasks{background:var(--pn);border:1px solid var(--ln);padding:14px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.sum div{background:var(--pn2);border:1px solid var(--ln);padding:6px 10px}
+.sum small{display:block;font-size:13px;color:var(--mute)}
+.sum b{font-size:20px;font-variant-numeric:tabular-nums}
+.stage{background:var(--pn2);border:1px solid var(--ln);padding:8px 12px;margin-bottom:10px}
+.stage>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.stage span{color:var(--yl);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage .meter{height:8px}
+.stt{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 12px}
+.stt th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:4px 6px;border-bottom:1px solid var(--ln2)}
+.stt td{padding:7px 6px;border-bottom:1px solid #182030;white-space:nowrap}
+.stt .n{text-align:right;font-variant-numeric:tabular-nums}
+.stt tr.cur td{background:#13263d}
+.stt td.ok{color:var(--gr)}.stt td.op{color:var(--yl);font-weight:700}.stt td.lk{color:var(--mute)}
+@media(max-width:420px){.stt{font-size:13px}.stt td,.stt th{padding:6px 3px}.stt td{white-space:normal}.stt td.n{white-space:nowrap}}
+.rule{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.rule b{color:var(--yl);font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl:empty{min-height:255px}#sttb:empty::after{content:"";display:block;height:216px} /* 先留位置，內容出現時版面不會跳 */
+.tl li{display:flex;align-items:center;gap:10px;padding:2px 0;border-top:1px solid #182030}
+.tl label{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer}
+.tl input[type=checkbox]{width:20px;height:20px;accent-color:var(--gr);flex:none}
+.tl li.done label{color:var(--mute);text-decoration:line-through;cursor:default}
+.tl .tag{font-size:13px;color:var(--gr);white-space:nowrap}
+.del{background:none;border:0;color:var(--mute);min-height:44px;min-width:44px;font-size:18px}
+.add{display:flex;gap:6px;margin-top:10px}
+.add input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;background:#05080f;border:1px solid var(--ln2);color:var(--ink)}
+.add button{background:#1d4f2a;border:1px solid var(--gr);color:#fff;padding:0 18px;font-weight:700}
+.empty{color:var(--mute);font-size:14px;margin:8px 0}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute);align-items:center}
+.fbtns{display:flex;gap:14px;flex-wrap:wrap}
+.foot button{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;min-height:44px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(14,40,20,.95);border:1px solid var(--gr);color:var(--gr);padding:8px 16px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media (hover:none),(max-width:600px){.pad{display:grid}.kb{display:none}}
+/* 電腦：依視窗高度縮放遊戲畫面，筆電不必捲動就能看到整個遊戲區 */
+@media (hover:hover) and (min-width:761px){#v-play .col{max-width:clamp(360px,calc((100svh - 210px) * 5 / 7),540px)}}
+@media (max-width:760px){#garage{height:1500px}}
+@media (prefers-reduced-motion:reduce){.meter i,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><small>推進號・7 號機庫</small>火箭補給站</h1>
+  <div class="chips">
+    <div class="chip f"><small>燃料點數</small><b id="cPts">0</b></div>
+    <div class="chip d"><small>已完成任務</small><b id="cDone">0 件</b></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="主選單">
+  <a href="#tasks" data-v="tasks">自律任務板</a>
+  <a href="#play" data-v="play">發射任務</a>
+  <a href="#hangar" data-v="hangar">7 號機庫</a>
+</nav>
+<main>
+<section class="view" id="v-tasks">
+ <div class="col tasks">
+  <div class="sum">
+   <div><small>今日任務</small><b id="tToday">0</b></div>
+   <div><small>累計任務</small><b id="tDone">0</b></div>
+   <div><small>燃料點數</small><b id="tPts" style="color:var(--yl)">0</b></div>
+  </div>
+  <div class="stage"><div><b id="stg">第 1 階</b><span id="stgN">0 / 1,500</span></div><div class="meter"><i id="stgBar" style="background:var(--yl)"></i></div></div>
+  <p class="rule">每完成一項任務：<b>+300 燃料點數</b>、累計任務 +1，每天最多 5 項有獎勵。任務燃料累積到門檻就能解鎖發射任務，每階門檻加倍。</p>
+  <table class="stt"><thead><tr><th>階段</th><th class="n">門檻燃料</th><th class="n">全勤天數</th><th>狀態</th></tr></thead><tbody id="sttb"></tbody></table>
+  <ul class="tl" id="tl"></ul>
+  <form class="add" id="add"><input id="newTask" maxlength="40" placeholder="新增今天的自律任務" aria-label="新任務名稱"><button>新增</button></form>
+  <div class="foot"><span>任務每天午夜重新開始，勾選後當天無法取消</span><span class="fbtns"><button id="restore" type="button">重整當天初始任務</button><button id="reset" type="button">清除所有進度</button></span></div>
+ </div>
+</section>
+<section class="view" id="v-play" hidden>
+ <div class="col">
+  <div class="res">
+   <div class="r" id="r-engine"><div><b>引擎</b><span id="n-engine">0/4</span></div><div class="meter"><i style="background:#ff9b4a"></i></div></div>
+   <div class="r" id="r-body"><div><b>機身</b><span id="n-body">0/4</span></div><div class="meter"><i style="background:#c9d2e2"></i></div></div>
+   <div class="r" id="r-fins"><div><b>尾翼</b><span id="n-fins">0/4</span></div><div class="meter"><i style="background:#e8463a"></i></div></div>
+   <div class="r" id="r-nose"><div><b>鼻錐</b><span id="n-nose">0/4</span></div><div class="meter"><i style="background:#f2c230"></i></div></div>
+  </div>
+  <div class="board" id="board">
+   <canvas id="cv"></canvas>
+   <div class="ghud"><div class="chip"><small>生命</small><b id="lives">❤❤❤</b></div><div class="chip"><small>本局分數</small><b id="sc">0</b></div></div>
+   <div class="ov" id="ov">
+    <h2 id="ovT"></h2>
+    <p id="ovP"></p>
+    <div class="btns"><button class="go" id="go"></button><button class="alt" id="alt" hidden></button></div>
+    <p id="best" style="font-size:13px;color:var(--mute)"></p>
+   </div>
+  </div>
+  <div class="pad" id="pad"><button data-d="-1" aria-label="向左">◀</button><button data-d="1" aria-label="向右">▶</button></div>
+  <div class="buff" id="buff"></div>
+  <div class="bar">
+   <p class="kb">← → 或 A / D 移動，空白鍵暫停，也可用滑鼠拖曳</p>
+   <p>接住火箭組件，躲開隕石</p>
+   <button class="pb" id="pb">暫停</button>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-hangar" hidden>
+ <iframe id="garage" title="7 號機庫改裝台"></iframe>
+ <p class="note">機庫裡的燃料點數與已完成任務數，來自自律任務板和發射獎勵。確認改裝後，火箭外型與數據會立刻帶到發射任務。</p>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const W=400,H=560,GROUND=500,TYPES=['engine','body','fins','nose'],TASK_PTS=300;
+const PLANETS=[
+  {n:'月球',c:'#d9d4c7'},{n:'火星',c:'#d9603b'},{n:'木星',c:'#d9a066',band:'#b9774a'},
+  {n:'土星',c:'#e3c77a',ring:1},{n:'天王星',c:'#8fd8e0'},{n:'海王星',c:'#3f6fd6'}];
+/* 與 7 號機庫相同的機體／零件資料（名稱、數據加成） */
+const HULLS=[{n:'晨曦號',body:'#eef1f8',fin:'#e8541c',hw:20,s:[40,50,0]},{n:'流星號',body:'#dff6f2',fin:'#2fb7a8',hw:15,s:[60,75,10]},{n:'極光號',body:'#ece4ff',fin:'#8f6bff',hw:22,boost:1,s:[85,90,25]}];
+const BON={nose:[[0,0,0],[0,6,4],[8,3,6]],fins:[[0,0,0],[4,4,6],[6,8,8]],engine:[[0,0,0],[0,12,10],[14,6,14]],paint:[[0,0,0],[0,0,2],[0,0,4],[0,0,8]]};
+const PAINT=[null,['#2a3f8f','#ffd24a'],['#c8402a','#2b2f3a'],['#f4f1e6','#d4a73a']];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cv=$('cv'),ctx=cv.getContext('2d'),board=$('board'),ov=$('ov'),ovT=$('ovT'),ovP=$('ovP'),go=$('go'),alt=$('alt'),pb=$('pb');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const DEFAULT_TASKS=['運動 20 分鐘','閱讀 30 分鐘','喝滿 8 杯水','11 點前上床','整理桌面 10 分鐘'];
+
+/* ---------- 進度（存在這台瀏覽器） ---------- */
+let prog={cleared:0,done:0,pts:0,best:0,day:todayStr(),hull:0,inst:{nose:0,fins:0,engine:0,paint:0},tasks:DEFAULT_TASKS.map((t,i)=>({id:i+1,t,done:false}))};
+const int=(v,max=Number.MAX_SAFE_INTEGER,d=0)=>Number.isInteger(v)&&v>=0&&v<=max?v:d;
+/* 讀存檔時逐欄檢查，壞掉的欄位改用預設值 */
+function readProg(raw){
+  const s=JSON.parse(raw);if(!s||!Array.isArray(s.tasks))return null;
+  const done=int(s.done),inst=s.inst||{},p={cleared:int(s.cleared,PLANETS.length),done,pts:int(s.pts),best:int(s.best),
+    day:typeof s.day==='string'?s.day:todayStr(),hull:int(s.hull,HULLS.length-1),inst:{},taskFuel:int(s.taskFuel,undefined,done*TASK_PTS),
+    tasks:s.tasks.filter(t=>t&&typeof t.t==='string').map((t,i)=>({id:int(t.id,undefined,i+1),t:t.t.slice(0,40),done:!!t.done,paid:t.paid!==false}))};
+  for(const k in BON)p.inst[k]=int(inst[k],BON[k].length-1);
+  p.claimed=Array.isArray(s.claimed)?s.claimed.filter(t=>typeof t==='string'):p.tasks.filter(t=>t.done).map(t=>t.t);
+  return p;
+}
+try{prog=readProg(localStorage.getItem('pushProg'))||prog}catch(e){}
+/* claimed：今天已領過點數的任務名稱，刪除或重整清單都不能重領 */
+if(!Array.isArray(prog.claimed))prog.claimed=prog.tasks.filter(t=>t.done).map(t=>t.t);
+function newDay(){if(prog.day===todayStr())return false;prog.day=todayStr();prog.claimed=[];prog.tasks.forEach(t=>t.done=false);return true}
+newDay();
+const save=()=>{try{localStorage.setItem('pushProg',JSON.stringify(prog))}catch(e){}};
+save();
+/* 階段解鎖：每一階需要「一天任務全部完成」的燃料（5 項 × 300 = 1,500），第 n 階門檻為前一階的 2 倍 */
+const STAGE_FUEL=DEFAULT_TASKS.length*TASK_PTS;
+if(typeof prog.taskFuel!=='number')prog.taskFuel=prog.done*TASK_PTS;
+const needFor=lv=>STAGE_FUEL*2**(lv-1);
+const isOpen=lv=>(lv===1||prog.cleared>=lv-1)&&prog.taskFuel>=needFor(lv);
+const lockMsg=lv=>'第 '+lv+' 階「'+PLANETS[lv-1].n+'」需要累計 '+fmt(needFor(lv))+' 任務燃料（約 '+needFor(lv)/STAGE_FUEL+' 天任務全部完成），目前 '+fmt(prog.taskFuel)+'，還差 '+fmt(Math.max(0,needFor(lv)-prog.taskFuel))+'。';
+let cur=Math.min(prog.cleared+1,PLANETS.length);
+
+let state='ready',lives=3,score=0,need=6,have,items=[],fx=[],player={x:160,w:70},keys={l:0,r:0},hold=0,target=null;
+let spawnT=0,raf=0,last=0,shake=0,flash=0,launchT=0,rocketY=0,scale=1,buff;
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
+
+/* ---------- 改裝數據 → 遊戲加成 ---------- */
+function calcBuff(){
+  const s=HULLS[prog.hull].s.slice();
+  for(const k in BON){const b=BON[k][prog.inst[k]|0]||[0,0,0];s[0]+=b[0];s[1]+=b[1];s[2]+=b[2]}
+  buff={w:Math.round(56+s[0]*.35),sp:Math.round(260+s[1]*1.4),mult:s[2]};
+  player.w=buff.w;
+  $('buff').innerHTML=`<span>座駕 <b>${esc(HULLS[prog.hull].n)}</b></span><span>接取寬度 <b>${buff.w}</b></span><span>移動速度 <b>${buff.sp}</b></span><span>分數加成 <b>+${buff.mult}%</b></span>`;
+}
+
+/* ---------- 共用數字 ---------- */
+function chips(){
+  $('cPts').textContent=fmt(prog.pts);$('cDone').textContent=prog.done+' 件';
+  $('tPts').textContent=fmt(prog.pts);$('tDone').textContent=prog.done;
+  $('tToday').textContent=prog.tasks.filter(t=>t.done).length+' / '+prog.tasks.length;
+  syncGarage();
+}
+
+/* ---------- 分頁 ---------- */
+const VIEWS=['tasks','play','hangar'];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'tasks';
+  for(const x of VIEWS)$('v-'+x).hidden=x!==v;
+  for(const a of document.querySelectorAll('.tabs a'))a.setAttribute('aria-current',a.dataset.v===v?'page':'false');
+  if(v!=='play'&&state==='play')pause();
+  if(v==='hangar'&&!$('garage').src)$('garage').src='garage.html';
+  if(v==='play')size();
+}
+addEventListener('hashchange',route);
+/* 另一個分頁存檔時，這個分頁跟著更新，避免用舊資料蓋掉 */
+addEventListener('storage',e=>{
+  if(e.key!=='pushProg'||!e.newValue)return;
+  let p=null;try{p=readProg(e.newValue)}catch(x){}
+  if(!p)return;
+  prog=p;calcBuff();renderTasks();if(state==='ready')intro();
+});
+
+/* ---------- 與 7 號機庫溝通 ---------- */
+let garageReady=false;
+function syncGarage(){const f=$('garage');if(garageReady&&f.contentWindow)f.contentWindow.postMessage({cfg:{points:prog.pts,done:prog.done,hull:prog.hull,inst:prog.inst}},'*')}
+addEventListener('message',e=>{
+  const f=$('garage');if(!f.contentWindow||e.source!==f.contentWindow)return;const d=e.data||{};
+  if(d.ready){garageReady=true;syncGarage()}
+  if(d.gh&&d.gh>300)f.style.height=Math.ceil(d.gh)+'px';
+  if(d.garage){const g=d.garage;
+    if(typeof g.points==='number')prog.pts=Math.max(0,Math.round(g.points));
+    if(HULLS[g.hullIdx])prog.hull=g.hullIdx;
+    if(g.inst)for(const k in prog.inst)if(Number.isInteger(g.inst[k]))prog.inst[k]=g.inst[k];
+    save();calcBuff();chips();if(state==='ready')intro();if(state!=='play')draw(performance.now());toast('改裝已同步到發射場')}
+});
+
+/* ---------- 航線與任務板 ---------- */
+function renderRoute(){
+  if(!$('route'))return;
+  $('route').innerHTML=PLANETS.map((p,i)=>{const lv=i+1,open=isOpen(lv),clr=lv<=prog.cleared;
+    let sub=clr?'已抵達':open?'第 '+lv+' 站':prog.cleared<lv-1?'先抵達前一站':'需 '+needFor(lv)+' 件任務';
+    return `<button class="st${open?'':' locked'}" data-l="${lv}" aria-current="${lv===cur}"><span class="dot" style="background:${p.c}"></span>${p.n}<small>${sub}</small></button>`}).join('');
+}
+function renderTasks(){
+  const nx=prog.cleared+1;
+  const lv=Math.min(nx,PLANETS.length),goal=needFor(lv),pct=Math.min(100,prog.taskFuel/goal*100);
+  $('stg').textContent=nx>PLANETS.length?'全部階段已解鎖':'第 '+lv+' 階：'+PLANETS[lv-1].n;
+  $('stgN').textContent=fmt(Math.min(prog.taskFuel,goal))+' / '+fmt(goal);$('stgBar').style.width=pct+'%';
+  $('sttb').innerHTML=PLANETS.map((p,i)=>{const l=i+1,g=needFor(l);
+    const st=l<=prog.cleared?['已抵達','ok']:isOpen(l)?['已解鎖，可出發','op']:prog.taskFuel>=g?['燃料已達標，先完成前一階','ok']:['還差 '+fmt(g-prog.taskFuel),'lk'];
+    return `<tr class="${l===nx?'cur':''}"><td><b>第 ${l} 階</b> ${p.n}</td><td class="n">${fmt(g)}</td><td class="n">${g/STAGE_FUEL} 天</td><td class="${st[1]}">${st[0]}</td></tr>`}).join('');
+  $('tl').innerHTML=prog.tasks.length?prog.tasks.map(t=>`<li class="${t.done?'done':''}"><label><input type="checkbox" data-id="${t.id}" ${t.done?'checked disabled':''}><span>${esc(t.t)}</span></label>${t.done&&t.paid!==false?'<span class="tag">+'+TASK_PTS+' 點</span>':''}<button class="del" data-del="${t.id}" aria-label="刪除 ${esc(t.t)}">×</button></li>`).join(''):'<li><p class="empty">還沒有任務，在下方新增一個吧。</p></li>';
+  chips();
+}
+$('route')&&$('route').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b||state==='play'||state==='launch')return;const lv=+b.dataset.l;
+  if(!isOpen(lv)){showOv('「'+PLANETS[lv-1].n+'」尚未解鎖',prog.cleared<lv-1?'先抵達前一站。':lockMsg(lv),'回到目前關卡',intro,'去完成任務',()=>location.hash='tasks');return}
+  cur=lv;renderRoute();setupLevel();intro()});
+/* 頁面一直開著時，過了午夜也要重新開始 */
+function checkDay(){if(newDay()){save();renderTasks()}}
+setInterval(checkDay,30000);document.addEventListener('visibilitychange',checkDay);
+$('tl').addEventListener('change',e=>{newDay();const id=+e.target.dataset.id;const t=prog.tasks.find(x=>x.id===id);if(!t||t.done)return;
+  const before=PLANETS.map((_,i)=>isOpen(i+1));
+  t.paid=prog.claimed.length<DEFAULT_TASKS.length; /* 每天最多 5 項有獎勵 */
+  t.done=true;prog.claimed.push(t.t);
+  if(t.paid){prog.done++;prog.pts+=TASK_PTS;prog.taskFuel+=TASK_PTS}
+  save();renderTasks();renderRoute();
+  const nextBox=$('tl').querySelector('input:not(:disabled)');if(nextBox)nextBox.focus({preventScroll:true});
+  const nu=PLANETS.findIndex((_,i)=>!before[i]&&isOpen(i+1));
+  toast(nu>=0?'燃料達標！第 '+(nu+1)+' 階發射任務「'+PLANETS[nu].n+'」已解鎖':t.paid?'任務完成！+'+TASK_PTS+' 燃料點數':'任務完成！今天 5 項獎勵已領完');
+  if(state==='won')wonOv();else if(state==='ready')intro()});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;prog.tasks=prog.tasks.filter(t=>t.id!==+b.dataset.del);save();renderTasks()});
+$('add').addEventListener('submit',e=>{e.preventDefault();const v=$('newTask').value.trim();if(!v){toast('先輸入任務名稱，再按新增');$('newTask').focus();return}newDay();const got=prog.claimed.includes(v);prog.tasks.push({id:Date.now(),t:v,done:got});if(got)toast('這項任務今天已經完成過了');$('newTask').value='';save();renderTasks()});
+/* 重整當天初始任務：清單換回預設任務；今天已勾選的同名任務保持完成，避免重複領點數 */
+let restoreArm=0,restoreT=0;
+$('restore').addEventListener('click',()=>{
+  if(!restoreArm){restoreArm=1;$('restore').textContent='再按一次確認重整';clearTimeout(restoreT);restoreT=setTimeout(()=>{restoreArm=0;$('restore').textContent='重整當天初始任務'},3000);return}
+  restoreArm=0;$('restore').textContent='重整當天初始任務';
+  newDay();const doneToday=new Set(prog.claimed);
+  prog.tasks=DEFAULT_TASKS.map((t,i)=>({id:Date.now()+i,t,done:doneToday.has(t)}));
+  save();renderTasks();toast('已重整為今天的初始任務')});
+let resetArm=0;
+$('reset').addEventListener('click',()=>{
+  if(!resetArm){resetArm=1;$('reset').textContent='再按一次確認清除';setTimeout(()=>{resetArm=0;$('reset').textContent='清除所有進度'},3000);return}
+  try{localStorage.removeItem('pushProg')}catch(e){}location.hash='';location.reload()});
+
+/* ---------- 遊戲流程 ---------- */
+function size(){const r=board.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;scale=r.width/W;ctx.setTransform(d*scale,0,0,d*scale,0,0);draw(performance.now())}
+const ro=new ResizeObserver(size);ro.observe(board);
+function hud(){
+  $('sc').textContent=fmt(score);
+  $('lives').textContent='❤'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives));
+  for(const t of TYPES){const v=Math.min(have[t],need);$('n-'+t).textContent=v+'/'+need;$('r-'+t).querySelector('i').style.width=(v/need*100)+'%';$('r-'+t).classList.toggle('done',v>=need)}
+}
+function setupLevel(){need=3+cur;have={engine:0,body:0,fins:0,nose:0};items=[];fx=[];rocketY=0;launchT=0;spawnT=0;lives=3;score=0;hud();draw(performance.now())}
+function run(){state='play';ov.hidden=true;pb.textContent='暫停';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function showOv(t,p,b,act,altLabel,altAct){
+  ovT.textContent=t;ovP.textContent=p;go.textContent=b;go.onclick=act;
+  alt.hidden=!altLabel;if(altLabel){alt.textContent=altLabel;alt.onclick=altAct}
+  $('best').textContent=prog.best?'最高分 '+fmt(prog.best):'';ov.hidden=false;
+}
+function intro(){state='ready';
+  if(!isOpen(cur)){showOv('發射任務尚未解鎖',lockMsg(cur),'去完成任務',()=>location.hash='tasks','到機庫看看',()=>location.hash='hangar');return}
+  showOv('第 '+cur+' 站：前往'+PLANETS[cur-1].n,'駕駛 '+HULLS[prog.hull].n+'。收集火箭組件：引擎、機身、尾翼、鼻錐各 '+need+' 個，組裝完成就能啟航。隕石會扣生命。','開始任務',()=>{setupLevel();run()},'到機庫改裝',()=>location.hash='hangar')}
+let lastReward=0;
+function wonOv(){
+  const next=cur+1,head='抵達'+PLANETS[cur-1].n+'！',rw='本次獲得 '+fmt(lastReward)+' 燃料點數。';
+  if(cur>=PLANETS.length){showOv('抵達海王星！','你完成了整條航線，這一路靠的是每天的自律。'+rw,'再飛一次',()=>{setupLevel();run()},'到機庫改裝',()=>location.hash='hangar');return}
+  if(isOpen(next)){showOv(head,rw+'下一站「'+PLANETS[next-1].n+'」已開放。','前往'+PLANETS[next-1].n,()=>{cur=next;renderRoute();setupLevel();run()},'先去機庫改裝',()=>{cur=next;renderRoute();setupLevel();intro();location.hash='hangar'});return}
+  showOv(head,rw+lockMsg(next),'去完成任務',()=>location.hash='tasks','到機庫改裝',()=>location.hash='hangar');
+}
+function pause(){
+  if(state==='play'){state='pause';pb.textContent='繼續';showOv('暫停中','休息一下，火箭會等你。','繼續',run)}
+  else if(state==='pause')run();
+}
+pb.addEventListener('click',()=>{if(state==='play'||state==='pause')pause();else toast('發射任務開始後才能暫停')});
+
+function spawn(){
+  const mp=Math.min(.42,.18+cur*.035);let type;
+  if(Math.random()<mp)type='rock';
+  else{const w=TYPES.map(t=>have[t]<need?3:1),s=w.reduce((x,y)=>x+y,0);let r=Math.random()*s;type=TYPES[w.findIndex(x=>(r-=x)<0)]}
+  items.push({type,x:24+Math.random()*(W-48),y:-20,vy:110+cur*18+Math.random()*50,rot:Math.random()*6,vr:(Math.random()-.5)*3});
+}
+function burst(x,y,col,txt){for(let i=0;i<10;i++){const a=Math.random()*6.28,s=60+Math.random()*120;fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,life:.6,col})}if(txt)fx.push({x,y:y-10,vx:0,vy:-50,life:.9,txt,col})}
+function catchItem(it){
+  if(it.type==='rock'){lives--;shake=.35;flash=.3;burst(it.x,it.y,'#8a5a3a','-1 ❤');hud();
+    if(lives<=0){state='over';const nb=score>prog.best;if(nb){prog.best=score;save()}showOv(nb?'新紀錄！':'任務失敗','這次得到 '+fmt(score)+' 分。重試這一站不需要任何條件。','再試一次',()=>{setupLevel();run()},'到機庫改裝',()=>location.hash='hangar')}return}
+  const full=have[it.type]>=need,base=full?5:10,v=Math.round(base*(1+buff.mult/100));have[it.type]++;score+=v;
+  burst(it.x,it.y,{engine:'#ff9b4a',body:'#c9d2e2',fins:'#e8463a',nose:'#f2c230'}[it.type],'+'+v);hud();
+  if(TYPES.every(t=>have[t]>=need)){state='launch';launchT=0;items=[]}
+}
+function update(dt){
+  const sp=buff.sp,mv=keys.r-keys.l+hold;
+  if(mv)player.x+=mv*sp*dt;
+  else if(target!==null)player.x+=Math.max(-sp*1.4*dt,Math.min(sp*1.4*dt,target-player.x));
+  player.x=Math.max(player.w/2+4,Math.min(W-player.w/2-4,player.x));
+  spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(.32,.85-cur*.07)*(.7+Math.random()*.6)}
+  for(const it of items){it.y+=it.vy*dt;it.rot+=it.vr*dt;
+    if(!it.gone&&it.y>GROUND-44&&it.y<GROUND-8&&Math.abs(it.x-player.x)<player.w/2+10){it.gone=1;catchItem(it);if(state!=='play')break}
+    if(it.y>GROUND+6&&!it.gone){it.gone=1;if(it.type==='rock'){shake=.12;burst(it.x,GROUND,'#c98a5a')}}
+  }
+  items=items.filter(i=>!i.gone);
+}
+function loop(t){
+  if(state!=='play'&&state!=='launch')return;
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(state==='play')update(dt);
+  else{launchT+=dt;rocketY=launchT<1?0:(launchT-1)**2*260;
+    const gl=prog.inst.engine==1?['#4fd1ff','#a9ecff']:['#ffb02e','#ff5a2e'];
+    for(let i=0;i<4;i++)fx.push({x:322+(Math.random()-.5)*26,y:GROUND-8-rocketY+Math.random()*10,vx:(Math.random()-.5)*80,vy:120+Math.random()*120,life:.7,col:gl[Math.random()<.5?0:1],r:4+Math.random()*6});
+    if(launchT<1)shake=.1;
+    if(launchT>3.2){state='won';const bonus=Math.round((100*cur+lives*20)*(1+buff.mult/100));score+=bonus;lastReward=score;prog.pts+=lastReward;
+      if(score>prog.best)prog.best=score;if(cur>prog.cleared)prog.cleared=cur;save();hud();renderRoute();renderTasks();wonOv()}
+  }
+  shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt);
+  for(const p of fx){p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.txt)p.vy+=300*dt;p.life-=dt}
+  fx=fx.filter(p=>p.life>0);
+  draw(t);
+  if(state==='play'||state==='launch')raf=requestAnimationFrame(loop);
+}
+function planet(t){
+  const p=PLANETS[cur-1],x=78,y=92,r=cur===1?26:30;
+  ctx.save();
+  if(p.ring){ctx.strokeStyle='rgba(200,170,100,.9)';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,y,r*1.8,r*.45,-.3,Math.PI,0);ctx.stroke()}
+  ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();
+  if(p.band){ctx.fillStyle=p.band;for(const dy of[-12,0,12])ctx.fillRect(x-r,y+dy,r*2,4)}
+  if(cur===1){ctx.fillStyle='rgba(0,0,0,.1)';ctx.beginPath();ctx.arc(x-8,y-6,6,0,7);ctx.arc(x+9,y+8,4,0,7);ctx.fill()}
+  ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.arc(x+r*.5,y+r*.5,r,0,7);ctx.fill();ctx.restore();
+  if(p.ring){ctx.strokeStyle='rgba(200,170,100,.9)';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,y,r*1.8,r*.45,-.3,0,Math.PI);ctx.stroke()}
+  ctx.fillStyle='rgba(30,40,60,.75)';ctx.font='700 14px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.fillText('目的地：'+p.n,x,y+r+22);
+  ctx.restore();
+}
+function shade(hex,k){const n=parseInt(hex.slice(1),16);const f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k);return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+function tower(){
+  ctx.strokeStyle='#c43c30';ctx.lineWidth=3;
+  ctx.strokeRect(374,GROUND-230,20,226);
+  for(let y=GROUND-230;y<GROUND-10;y+=22){ctx.beginPath();ctx.moveTo(374,y);ctx.lineTo(394,y+22);ctx.moveTo(394,y);ctx.lineTo(374,y+22);ctx.stroke()}
+  ctx.fillStyle='#c43c30';ctx.fillRect(358,GROUND-150,16,5);ctx.fillRect(358,GROUND-90,16,5);
+}
+function rocketPath(hw,nose){
+  const cx=322,b=GROUND-8;
+  ctx.beginPath();ctx.moveTo(cx-hw,b);ctx.lineTo(cx-hw,b-150);
+  if(nose==1){ctx.lineTo(cx,b-225);ctx.lineTo(cx+hw,b-150)}
+  else if(nose==2){ctx.bezierCurveTo(cx-hw,b-200,cx+hw,b-200,cx+hw,b-150)}
+  else{ctx.quadraticCurveTo(cx-hw,b-195,cx,b-215);ctx.quadraticCurveTo(cx+hw,b-195,cx+hw,b-150)}
+  ctx.lineTo(cx+hw,b);ctx.closePath();
+}
+function rocket(t){
+  const h=HULLS[prog.hull],m=prog.inst,hw=h.hw,cx=322,b=GROUND-8,pl=PAINT[m.paint|0],body=pl?pl[0]:h.body,fin=pl?pl[1]:h.fin;
+  const pp=k=>Math.min(have[k],need)/need,a=k=>pp(k)>=1?1:.15+.5*pp(k);
+  const p=TYPES.reduce((s,k)=>s+pp(k),0)/TYPES.length;
+  ctx.save();ctx.translate(0,-rocketY);
+  ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(30,60,110,.55)';ctx.lineWidth=2;rocketPath(hw,m.nose);ctx.stroke();ctx.setLineDash([]);
+  /* 尾翼 */
+  const fl=m.fins==1?1.45:m.fins==2?.85:1,fh=m.fins==1?62:m.fins==2?44:50;
+  ctx.globalAlpha=a('fins');ctx.fillStyle=fin;
+  if(h.boost)for(const sx of[-1,1]){const bx=cx+sx*(hw+7);ctx.beginPath();ctx.moveTo(bx-7,b);ctx.lineTo(bx-7,b-85);ctx.quadraticCurveTo(bx,b-110,bx+7,b-85);ctx.lineTo(bx+7,b);ctx.fill()}
+  for(const sx of[-1,1]){ctx.beginPath();ctx.moveTo(cx+sx*hw,b-fh);ctx.lineTo(cx+sx*(hw+18*fl),b+2);ctx.lineTo(cx+sx*hw,b-4);ctx.fill()}
+  /* 機身：由下往上一段段接上 */
+  ctx.globalAlpha=1;const pb=pp('body');
+  if(pb>0){ctx.save();ctx.beginPath();ctx.rect(cx-hw-4,b-150*pb,hw*2+8,150*pb+2);ctx.clip();
+    const g=ctx.createLinearGradient(cx-hw,0,cx+hw,0);g.addColorStop(0,shade(body,-.35));g.addColorStop(.4,shade(body,.3));g.addColorStop(1,shade(body,-.4));
+    ctx.fillStyle=g;ctx.fillRect(cx-hw,b-150,hw*2,150);
+    ctx.fillStyle=fin;ctx.fillRect(cx-hw,b-40,hw*2,8);
+    ctx.fillStyle='rgba(0,0,0,.25)';for(let i=1;i<5;i++)ctx.fillRect(cx-hw,b-i*30,hw*2,1.5);
+    ctx.fillStyle='#223a6a';ctx.strokeStyle='#4fa8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,b-125,Math.min(10,hw*.55),0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#5aa8d8';for(let i=0;i<3;i++){ctx.globalAlpha=.5+.5*Math.sin(t/200+i);ctx.fillRect(cx-9+i*7,b-92,5,5)}ctx.globalAlpha=1;
+    if(m.fins==2&&pp('fins')>=1){ctx.fillStyle=shade(fin,-.25);ctx.fillRect(cx-3,b-fh,6,fh)}
+    ctx.restore()}
+  /* 鼻錐 */
+  ctx.save();ctx.beginPath();ctx.rect(cx-hw-4,b-240,hw*2+8,90);ctx.clip();
+  ctx.globalAlpha=a('nose');const gn=ctx.createLinearGradient(cx-hw,0,cx+hw,0);gn.addColorStop(0,shade(fin,-.3));gn.addColorStop(.4,shade(fin,.25));gn.addColorStop(1,shade(fin,-.35));
+  ctx.fillStyle=gn;rocketPath(hw,m.nose);ctx.fill();ctx.restore();
+  /* 引擎 */
+  ctx.globalAlpha=a('engine');
+  const nb=m.engine==2?3:1;ctx.fillStyle='#4a5468';
+  for(let i=0;i<nb;i++){const ex=nb===1?cx:cx+(i-1)*hw*.6,ew=nb===1?hw*(m.engine==1?.75:.6):hw*.3;ctx.beginPath();ctx.moveTo(ex-ew*.6,b);ctx.lineTo(ex+ew*.6,b);ctx.lineTo(ex+ew,b+8);ctx.lineTo(ex-ew,b+8);ctx.fill()}
+  if(m.engine==1){ctx.strokeStyle='#4fd1ff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(cx,b+4,hw*.85,3,0,0,7);ctx.stroke()}
+  ctx.globalAlpha=1;ctx.restore();
+  ctx.fillStyle='#2a1d12';ctx.font='700 13px "Noto Sans TC",sans-serif';ctx.textAlign='center';
+  if(state!=='launch')ctx.fillText(h.n+'　組裝 '+Math.round(p*100)+'%',cx-10,GROUND+30);
+}
+/* ---------- 繪圖 ---------- */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function scene(t){
+  const g=ctx.createLinearGradient(0,0,0,GROUND);g.addColorStop(0,'#6cc4f5');g.addColorStop(.75,'#bfe6f7');g.addColorStop(1,'#ffe3bf');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  planet(t);
+  ctx.fillStyle='rgba(255,255,255,.8)';
+  for(const [cx,cy,s] of [[150,70,1],[300,130,.8],[60,190,.7]]){const x=(cx+t/120*s)%(W+120)-60;ctx.beginPath();ctx.ellipse(x,cy,40*s,12*s,0,0,7);ctx.ellipse(x+18*s,cy-8*s,24*s,12*s,0,0,7);ctx.fill()}
+  ctx.fillStyle='#e7a873';ctx.beginPath();ctx.moveTo(0,GROUND);ctx.lineTo(0,430);ctx.lineTo(40,430);ctx.lineTo(60,410);ctx.lineTo(130,410);ctx.lineTo(150,440);ctx.lineTo(230,445);ctx.lineTo(250,420);ctx.lineTo(290,420);ctx.lineTo(310,GROUND);ctx.fill();
+  ctx.fillStyle='#d98b4e';ctx.fillRect(0,GROUND,W,H-GROUND);
+  ctx.fillStyle='#c27840';for(let x=10;x<W;x+=46)ctx.fillRect(x,GROUND+20+(x%3)*10,18,4);
+  ctx.fillStyle='#5a5f68';ctx.fillRect(268,GROUND-6,104,10);
+}
+function drawItem(it){
+  ctx.save();ctx.translate(it.x,it.y);
+  if(it.type==='rock'){
+    ctx.fillStyle='rgba(255,140,40,.5)';ctx.beginPath();ctx.moveTo(-10,-6);ctx.lineTo(0,-44);ctx.lineTo(10,-6);ctx.fill();
+    ctx.rotate(it.rot);ctx.fillStyle='#7a4f35';ctx.beginPath();
+    for(let i=0;i<9;i++){const a=i/9*6.28,r=14+(i%3)*2;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.fill();
+    ctx.fillStyle='#5a3825';ctx.beginPath();ctx.arc(-4,-3,4,0,7);ctx.arc(5,5,3,0,7);ctx.fill();
+  }else if(it.type==='engine'){
+    ctx.rotate(Math.sin(it.rot)*.3);ctx.fillStyle='#ff9b4a';ctx.beginPath();ctx.ellipse(0,13,11,4,0,0,7);ctx.fill();
+    ctx.fillStyle='#5b6478';ctx.beginPath();ctx.moveTo(-6,-14);ctx.lineTo(6,-14);ctx.lineTo(12,12);ctx.lineTo(-12,12);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#c9d2e2';ctx.fillRect(-4,-14,3,25);ctx.fillStyle='#3a4254';ctx.fillRect(-8,-18,16,5);
+  }else if(it.type==='body'){
+    ctx.rotate(Math.sin(it.rot)*.3);const g=ctx.createLinearGradient(-11,0,11,0);g.addColorStop(0,'#8796ab');g.addColorStop(.4,'#ffffff');g.addColorStop(1,'#8796ab');
+    ctx.fillStyle=g;ctx.fillRect(-11,-15,22,30);ctx.fillStyle='#3f6fd6';ctx.fillRect(-11,-15,22,4);ctx.fillRect(-11,11,22,4);
+    ctx.fillStyle='#223a6a';ctx.strokeStyle='#4fa8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,5,0,7);ctx.fill();ctx.stroke();
+  }else if(it.type==='fins'){
+    ctx.rotate(Math.sin(it.rot)*.3);ctx.fillStyle='#e8463a';
+    for(const sx of[-1,1]){ctx.beginPath();ctx.moveTo(sx*3,-14);ctx.lineTo(sx*15,10);ctx.lineTo(sx*3,6);ctx.closePath();ctx.fill()}
+    ctx.fillStyle='#b8352b';ctx.fillRect(-3,-14,6,24);
+  }else{
+    ctx.rotate(Math.sin(it.rot)*.3);const g=ctx.createLinearGradient(-11,0,11,0);g.addColorStop(0,'#c99a12');g.addColorStop(.4,'#ffe07a');g.addColorStop(1,'#b8890c');
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-11,12);ctx.quadraticCurveTo(-11,-6,0,-17);ctx.quadraticCurveTo(11,-6,11,12);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#3a4254';ctx.fillRect(-11,11,22,4);
+  }
+  ctx.restore();
+}
+let cartFace=1;
+function robot(t){
+  const x=player.x,y=GROUND,w=player.w,mv=keys.r-keys.l+hold||(target!==null?Math.sign(target-x):0);
+  if(mv)cartFace=mv>0?1:-1;
+  const bob=mv&&state==='play'?Math.sin(t/60)*1.2:0,top=y-44+bob,bot=y-13,tw=w/2,bw=w*.42,f=cartFace;
+  /* 影子 */
+  ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(x,y+2,tw+4,5,0,0,7);ctx.fill();
+  /* 後輪 */
+  const wheel=(wx,wy,r)=>{ctx.fillStyle='#8a929e';ctx.fillRect(wx-1.5,wy-r-5,3,5);
+    ctx.fillStyle='#3a3f48';ctx.beginPath();ctx.arc(wx,wy,r,0,7);ctx.fill();ctx.fillStyle='#c9d2e2';ctx.beginPath();ctx.arc(wx,wy,r*.45,0,7);ctx.fill();
+    const a=x/r;ctx.strokeStyle='#3a3f48';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx+Math.cos(a)*r*.45,wy+Math.sin(a)*r*.45);ctx.stroke()};
+  wheel(x-bw+8,y-6,4.5);wheel(x+bw-8,y-6,4.5);
+  /* 把手（在後方，往上翹） */
+  const hx=x-f*tw;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle='#7d8796';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(hx,top+2);ctx.lineTo(hx-f*8,top-16);ctx.lineTo(hx-f*20,top-18);ctx.stroke();
+  ctx.strokeStyle='#e6ebf3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx,top+2);ctx.lineTo(hx-f*8,top-16);ctx.lineTo(hx-f*20,top-18);ctx.stroke();
+  /* 布袋 */
+  ctx.fillStyle='#1c2b52';ctx.beginPath();ctx.moveTo(x-tw+3,top+3);ctx.lineTo(x+tw-3,top+3);ctx.lineTo(x+tw-6,top+9);ctx.lineTo(x-tw+6,top+9);ctx.fill();
+  const g=ctx.createLinearGradient(x-tw,0,x+tw,0);g.addColorStop(0,'#2a3e74');g.addColorStop(.45,'#3d5598');g.addColorStop(1,'#26386a');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-tw+2,top+6);ctx.quadraticCurveTo(x,top+11,x+tw-2,top+6);ctx.lineTo(x+bw,bot);ctx.quadraticCurveTo(x,bot+3,x-bw,bot);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-tw*.55,top+12);ctx.quadraticCurveTo(x-tw*.5,top+22,x-bw*.55,bot-4);ctx.stroke();
+  /* 金屬框：上緣、立柱、X 撐桿、底槓 */
+  const bar=(x1,y1,x2,y2,wd)=>{ctx.strokeStyle='#7d8796';ctx.lineWidth=wd+1.5;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    ctx.strokeStyle='#eef2f8';ctx.lineWidth=wd*.45;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+  bar(x-tw+1,top+5,x-bw,bot,3);bar(x+tw-1,top+5,x+bw,bot,3);
+  bar(x-bw*.55,bot,x+bw*.1,top+14,2.5);bar(x+bw*.55,bot,x-bw*.1,top+14,2.5);
+  bar(x-bw-1,bot,x+bw+1,bot,3.5);
+  bar(x-tw,top+4,x+tw,top+4,4);
+  /* 扣環 */
+  ctx.fillStyle='#d9c27a';for(let i=1;i<6;i++){const gx=x-tw+i*w/6;ctx.beginPath();ctx.arc(gx,top+8,1.6,0,7);ctx.fill()}
+  /* 前輪 */
+  wheel(x-bw+2,y-5,6);wheel(x+bw-2,y-5,6);
+  ctx.lineCap='butt';
+}
+function draw(t){
+  if(!have)return;
+  ctx.save();
+  if(shake>0)ctx.translate((Math.random()-.5)*10*shake/.35,(Math.random()-.5)*10*shake/.35);
+  scene(t);tower();rocket(t);
+  for(const it of items)drawItem(it);
+  if(state!=='launch'&&state!=='won')robot(t);
+  for(const p of fx){ctx.globalAlpha=Math.max(0,Math.min(1,p.life/.4));
+    if(p.txt){ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.4)';ctx.lineWidth=3;ctx.font='800 18px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.strokeText(p.txt,p.x,p.y);ctx.fillText(p.txt,p.x,p.y)}
+    else{ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r||3,0,7);ctx.fill()}}
+  ctx.globalAlpha=1;ctx.restore();
+  if(flash>0){ctx.fillStyle='rgba(232,70,58,'+flash+')';ctx.fillRect(0,0,W,H)}
+}
+
+/* ---------- 操作 ---------- */
+const km={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
+addEventListener('keydown',e=>{
+  if($('v-play').hidden||(e.target.closest&&e.target.closest('input,textarea,select,button.del')))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  /* 焦點在按鈕或連結上時，Enter（與遊戲視窗內的空白鍵）交給瀏覽器觸發那顆按鈕，避免一次按鍵執行兩個動作 */
+  const on=e.target.closest&&e.target.closest('a,button');
+  if(on&&(e.key==='Enter'||(e.key===' '&&ov.contains(on))))return;
+  if(e.repeat&&!km[e.key]){if(e.key===' ')e.preventDefault();return}
+  if(km[e.key]){e.preventDefault();keys[km[e.key]]=1;target=null}
+  else if(e.key===' '||e.key==='p'||e.key==='P'){e.preventDefault();if(state==='play'||state==='pause')pause();else if(!ov.hidden)go.click()}
+  else if(e.key==='Enter'&&!ov.hidden)go.click();
+});
+addEventListener('keyup',e=>{if(km[e.key])keys[km[e.key]]=0});
+let drag=false;
+const toX=e=>{const r=board.getBoundingClientRect();return (e.clientX-r.left)/scale};
+board.addEventListener('pointerdown',e=>{if(state!=='play')return;drag=true;target=toX(e)});
+addEventListener('pointermove',e=>{if(drag&&state==='play')target=toX(e)});
+const drop=()=>{drag=false;target=null};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+/* 切到別的視窗時收不到放開按鍵的事件，先全部放開 */
+addEventListener('blur',()=>{keys.l=keys.r=hold=0;drop()});
+for(const b of $('pad').children){
+  b.addEventListener('pointerdown',e=>{e.preventDefault();hold=+b.dataset.d;target=null});
+  for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>{if(hold===+b.dataset.d)hold=0});
+}
+calcBuff();renderRoute();renderTasks();setupLevel();intro();route();size();
+}
+</script>
+</body>
+</html>

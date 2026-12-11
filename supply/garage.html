@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推進號改裝台・網頁版</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxkZWZzPjxjbGlwUGF0aCBpZD0iY0IiPjxjaXJjbGUgY3g9IjExMCIgY3k9IjExMCIgcj0iNzIiLz48L2NsaXBQYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiByeD0iMjMwIiBmaWxsPSIjMTExMTExIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUyLDE1Mikgc2NhbGUoMy4yMzYpIj48cGF0aCBkPSJNMTQsNDggTDE0LDE0IEw0OCwxNCBNMTcyLDE0IEwyMDYsMTQgTDIwNiw0OCBNMjA2LDE3MiBMMjA2LDIwNiBMMTcyLDIwNiBNNDgsMjA2IEwxNCwyMDYgTDE0LDE3MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZENjBBIiBzdHJva2Utd2lkdGg9IjkiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTIyIDExMCAxMTApIj48ZWxsaXBzZSBjeD0iMTEwIiBjeT0iMTEwIiByeD0iMTAwIiByeT0iMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRDYwQSIgc3Ryb2tlLXdpZHRoPSI3Ii8+PC9nPgo8Y2lyY2xlIGN4PSIxMTAiIGN5PSIxMTAiIHI9IjcyIiBmaWxsPSIjRkZENjBBIi8+CjxnIGNsaXAtcGF0aD0idXJsKCNjQikiPjxnIHRyYW5zZm9ybT0icm90YXRlKC0yMiAxMTAgMTEwKSI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjExMCIgcng9IjEwMCIgcnk9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyQjJCMkIiIHN0cm9rZS13aWR0aD0iNyIvPjwvZz48L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExNiw5Nikgcm90YXRlKDQwKSBzY2FsZSgyLjEpIj4KPHBhdGggZD0iTTAsLTIyIEM4LC0xNCAxMCwtMiA4LDEyIEwtOCwxMiBDLTEwLC0yIC04LC0xNCAwLC0yMiBaIE0tOCwzIEwtMTUsMTYgTC04LDEyIFogTTgsMyBMMTUsMTYgTDgsMTIgWiBNLTQsMTIgTDAsMjEgTDQsMTIgWiIgZmlsbD0iIzJCMkIyQiIgc3Ryb2tlPSIjRkZENjBBIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIwIiBjeT0iLTUiIHI9IjMuNiIgZmlsbD0iI0ZGRDYwQSIvPgo8L2c+PC9nPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
+<style>
+/* VOICE 機庫控制台的冷靜介面 / IDEA 7 號機庫的改裝工位 / PICTURE 中央可旋轉的 SVG 火箭與機械臂
+   COLOUR 深色面板、改裝綠、警示黃 / TYPE Noto Sans TC / LAYOUT 左零件、中預覽、右清單 */
+:root{--pn:rgba(9,13,22,.9);--pn2:rgba(16,22,34,.94);--ln:#2a3447;--ln2:#3a465d;--ink:#e6ebf5;--mute:#8a95ab;--gr:#46d86a;--yl:#f2c230;--bl:#2f6ea6;--bl2:#3f8bd0;--rd:#ff6b5a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font:13px/1.45 "Noto Sans TC",system-ui,sans-serif;background:#04060c}
+body{background:linear-gradient(rgba(4,7,14,.45),rgba(4,7,14,.6)),url(hangar.webp) center 40%/cover no-repeat #04060c}
+.sky{position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 33% 64%,#cfe,transparent),radial-gradient(1.4px 1.4px at 58% 18%,#fff,transparent),radial-gradient(1px 1px at 81% 39%,#fff,transparent),radial-gradient(1px 1px at 90% 86%,#dde,transparent),radial-gradient(1.2px 1.2px at 46% 82%,#fff,transparent),radial-gradient(1px 1px at 6% 90%,#fff,transparent),radial-gradient(1px 1px at 70% 70%,#fff,transparent)}
+.app{position:relative;display:grid;grid-template-columns:232px 1fr 250px;grid-template-rows:auto 1fr;gap:8px;padding:8px;min-height:640px}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bl2);outline-offset:1px}
+/* top bar */
+.bar{grid-column:1/-1;display:flex;gap:4px;align-items:stretch;flex-wrap:wrap}
+.dd{position:relative;display:flex;align-items:center;gap:8px;background:var(--pn2);border:1px solid var(--ln);padding:0 10px;min-height:34px;flex:1 1 140px}
+.dd::before{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-3px);flex:none}
+.dd select{appearance:none;background:none;border:0;width:100%;min-height:32px;text-align:center;cursor:pointer}
+.dd select option{background:#101624}
+.ib{width:34px;flex:none;min-height:34px;background:var(--pn2);border:1px solid var(--ln);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.ib[aria-pressed="true"]{border-color:var(--bl2);background:#13263d}
+/* left */
+.left{display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px;align-self:start}
+.cats{display:grid;gap:4px;align-content:start}
+.cat{width:34px;height:34px;background:var(--pn2);border:1px solid var(--ln);display:grid;place-items:center;cursor:pointer;padding:0}
+.cat svg{width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:1.6}
+.cat[aria-selected="true"]{background:var(--bl);border-color:var(--bl2)}
+.cat[aria-selected="true"] svg{stroke:#fff}
+.pnl{background:var(--pn);border:1px solid var(--ln);padding:8px}
+.pnl h3{margin:0 0 6px;font-size:13px;font-weight:700}
+.srch{display:flex;gap:4px;margin-bottom:8px}
+.srch input{flex:1;min-width:0;background:#05080f;border:1px solid var(--ln2);padding:3px 6px;font-size:12px}
+.srch button{width:22px;background:var(--pn2);border:1px solid var(--ln2);cursor:pointer;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.pc{position:relative;background:#141c2b;border:1px solid var(--ln);padding:4px 4px 5px;cursor:pointer;text-align:left;min-width:0}
+.pc svg.th{display:block;width:100%;height:auto;aspect-ratio:1/0.8;background:linear-gradient(#1e2a3f,#0d1420)}
+.pc b{display:block;font-size:12px;font-weight:500;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .mk{position:absolute;left:4px;top:4px;width:15px;height:15px;background:#fff;clip-path:polygon(0 0,100% 0,0 100%);opacity:.85}
+.pc .ok{position:absolute;right:0;top:0;width:26px;height:26px;background:var(--gr);clip-path:polygon(0 0,100% 0,100% 100%)}
+.pc .ok::after{content:"";position:absolute;right:4px;top:4px;width:9px;height:5px;border-left:2px solid #062;border-bottom:2px solid #062;transform:rotate(-45deg)}
+.pc[aria-pressed="true"]{background:var(--bl);border-color:var(--bl2)}
+.pc[aria-pressed="true"] small{color:#d6e6f7}
+.pc.lk svg.th{opacity:.35;filter:grayscale(1)}
+.pc.lk small{color:var(--rd)}
+.pc[aria-pressed="true"] small,.pc.lk[aria-pressed="true"] small{color:#fff}
+::placeholder{color:#97a2b8;opacity:1}
+/* center */
+.mid{position:relative;min-height:420px;display:flex;flex-direction:column}
+#view{flex:1;position:relative;min-height:380px;cursor:grab}
+#view:active{cursor:grabbing}
+#view svg.stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hint{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap;pointer-events:none}
+.tag{position:absolute;padding:2px 8px;background:rgba(10,30,14,.85);border:1px solid var(--gr);color:var(--gr);font-size:12px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-140%)}
+.stats{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:min(320px,92%);background:var(--pn);border:1px solid var(--ln);padding:10px 12px;display:none}
+.stats.on{display:block}
+.srow{display:grid;grid-template-columns:64px 1fr 46px;gap:8px;align-items:center;margin:4px 0;font-size:12px}
+.sbar{height:6px;background:#1b2436}
+.sbar i{display:block;height:100%;background:var(--bl2);transition:width .4s}
+.sbar i.up{background:var(--gr)}
+.srow span:last-child{text-align:right;color:var(--mute)}
+.chk{display:flex;align-items:center;gap:8px;justify-content:center;padding:8px 0 2px;font-size:12px;cursor:pointer}
+.chk input{width:14px;height:14px;accent-color:var(--bl2)}
+/* right */
+.right{display:grid;gap:8px;align-content:start}
+.hdr{display:flex;justify-content:space-between;gap:6px;font-size:12px}
+.hdr b{font-weight:500}
+.cbx{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute);margin:4px 0 6px}
+.cbx input{accent-color:var(--bl2)}
+.sec{font-weight:700;font-size:12px;margin:6px 0 2px}
+.li{display:grid;grid-template-columns:12px 1fr auto;gap:6px;font-size:12px;color:var(--gr);align-items:center}
+.li i{width:10px;height:10px;border:1px solid var(--ln2);font-style:normal;font-size:9px;line-height:8px;text-align:center;color:var(--mute)}
+.li.chg{color:var(--yl)}
+.li span:last-child{color:var(--gr)}
+.li.chg span:last-child{color:var(--yl)}
+.add{width:100%;margin-top:8px;background:#1a2232;border:1px solid var(--ln2);padding:4px;cursor:pointer;font-size:12px}
+.shop{font-size:12px;color:var(--mute);text-align:center;padding:2px 0}
+.shop div{text-align:left;color:var(--ink)}
+.warn{border:1px solid var(--yl);background:var(--pn)}
+.warn h4{margin:0;display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:rgba(242,194,48,.12);color:var(--yl);font-size:12.5px}
+.warn h4 svg{width:16px;height:16px;fill:var(--yl)}
+.warn p{margin:4px 8px;color:var(--yl);font-size:12px}
+.warn .miss{margin:6px 0 0;border-top:1px solid rgba(242,194,48,.35);padding:4px 8px 6px}
+.warn .miss b{display:block;text-align:center;color:var(--yl);font-size:12px;margin-bottom:2px}
+.warn .mr{display:flex;justify-content:space-between;color:var(--yl);font-size:12px}
+.ord .r{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;border-bottom:1px solid #182030}
+.ord .r span:last-child{color:var(--ink)}
+.ord .r.neg span:last-child{color:var(--rd)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}
+.btns button{padding:6px;border:1px solid var(--ln2);background:#1a2232;cursor:pointer;font-size:12px}
+.btns .go{background:#1d4f2a;border-color:var(--gr)}
+.btns button:disabled{opacity:.45;cursor:not-allowed}
+.toast{position:absolute;left:50%;top:34px;transform:translateX(-50%);background:rgba(14,40,20,.92);border:1px solid var(--gr);color:var(--gr);padding:6px 14px;font-size:12px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+/* 三欄版的零件欄較窄：一排兩個，名稱完整換行 */
+@media (min-width:801px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pc b,.pc small{white-space:normal;line-height:1.35}}
+@media (max-width:800px){
+ .app{grid-template-columns:1fr;min-height:0}
+ .mid{order:1}.left{order:2}.right{order:3}
+ #view{min-height:300px}
+}
+/* 直向平板：火箭在上，零件與清單在下方左右並排 */
+@media (min-width:600px) and (max-width:800px){
+ .app{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .mid{grid-column:1/-1}#view{min-height:440px}
+}
+@media (min-width:801px) and (max-width:1200px){.app{grid-template-columns:256px minmax(0,1fr) 250px}}
+/* 觸控尺寸：手機與平板共用 */
+@media (max-width:1200px),(pointer:coarse){
+ .left{grid-template-columns:42px minmax(0,1fr)}.cat,.ib{width:42px;height:42px}.dd{min-height:42px}.dd select{min-height:40px}
+ .srch{gap:6px}.srch input{height:42px;padding:0 10px;font-size:16px}.srch button{width:42px;font-size:14px}
+ .pc b{font-size:12.5px;white-space:normal;line-height:1.35}.pc small{font-size:12px;white-space:normal}
+ #hull,#preset{font-size:16px}
+ .hint,.tag{font-size:12px}
+ .cbx,.li,.shop,.warn p,.warn .mr,.ord .r{font-size:13px}
+ #addShop{min-height:44px;font-size:14px}.btns{gap:8px}.btns button{min-height:46px;font-size:14px}
+}
+@media (pointer:coarse){.hint .wh{display:none}}
+@media (prefers-reduced-motion:reduce){.sbar i{transition:none}}
+.flm{animation:flk .12s infinite alternate}@keyframes flk{to{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.flm{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="app">
+ <div class="bar">
+  <label class="dd" style="flex-grow:2"><select id="hull" aria-label="機體"></select></label>
+  <label class="dd"><select id="preset" aria-label="選擇配置"><option value="">選擇配置</option><option value="std">標準配置</option><option value="fast">高速配置</option><option value="heavy">重載配置</option></select></label>
+  <button class="ib" id="bSave" title="確認改裝" aria-label="確認改裝"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></button>
+  <button class="ib" id="bSpin" title="自動旋轉" aria-label="自動旋轉" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button class="ib" id="bUndo" title="還原變更" aria-label="還原變更"><svg viewBox="0 0 24 24"><path d="M9 7H4V2"/><path d="M4.5 7A8 8 0 1 1 4 13"/></svg></button>
+ </div>
+
+ <aside class="left">
+  <div class="cats" id="cats" role="tablist" aria-label="部件類別"></div>
+  <div class="pnl">
+   <h3 id="ctitle"></h3>
+   <div class="srch"><input id="q" placeholder="搜尋零件" aria-label="搜尋零件"><button id="qx" aria-label="清除搜尋">✕</button></div>
+   <div class="grid" id="grid"></div>
+  </div>
+ </aside>
+
+ <section class="mid">
+  <div id="view" role="img" aria-label="可拖曳旋轉的火箭預覽，選取中的部件以綠框標示"><div class="hint">左右拖曳旋轉火箭<span class="wh">・滾輪縮放</span></div><div class="tag" id="tag" hidden></div><div class="toast" id="toast" role="status"></div></div>
+  <div class="stats" id="stats">
+   <div class="srow"><span>載重</span><div class="sbar"><i id="s1"></i></div><span id="t1"></span></div>
+   <div class="srow"><span>燃料效率</span><div class="sbar"><i id="s2"></i></div><span id="t2"></span></div>
+   <div class="srow"><span>距離加成</span><div class="sbar"><i id="s3"></i></div><span id="t3"></span></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="showStats">火箭數據</label>
+ </section>
+
+ <aside class="right">
+  <div class="pnl">
+   <h3>目前改裝</h3>
+   <div class="hdr"><b id="rname"></b><b id="rval"></b></div>
+   <label class="cbx"><input type="checkbox" id="rn">以配置名稱命名機體</label>
+   <div id="list"></div>
+   <button class="add" id="addShop">加入待辦清單 ＋</button>
+  </div>
+  <div class="pnl"><h3>待辦清單</h3><div class="shop" id="shop">— 無 —</div></div>
+  <div class="warn" id="warn" hidden>
+   <h4><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22z"/><path d="M11 9h2v6h-2zm0 8h2v2h-2z" fill="#1a1400"/></svg>警告<svg viewBox="0 0 24 24"><path d="M12 2 1 21h22z"/><path d="M11 9h2v6h-2zm0 8h2v2h-2z" fill="#1a1400"/></svg></h4>
+   <div id="wmsg"></div>
+   <div class="miss" id="miss"></div>
+  </div>
+  <div class="pnl ord">
+   <h3>7 號機庫改裝狀態</h3>
+   <div class="r"><span>改裝中的部件</span><span id="o1">0</span></div>
+   <div class="r"><span>已完成任務</span><span id="o2"></span></div>
+   <div class="r"><span>本次費用</span><span id="o3"></span></div>
+   <div class="r"><span>目前燃料點數</span><span id="o4"></span></div>
+   <div class="r" id="o5r"><span>改裝後點數</span><span id="o5"></span></div>
+   <div class="btns"><button class="go" id="ok">確認改裝</button><button id="cancel">取消</button></div>
+  </div>
+ </aside>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+let DONE=0,PTS=0;
+const fmt=n=>n.toLocaleString('en-US');
+const HULLS=[
+ {n:'晨曦號',k:'探索艇',need:0,cost:0,s:[40,50,0],body:'#eef1f8',fin:'#e8541c',p:{r:1.8,H:13,nh:5,pw:.6,nf:3,fl:3,fh:4.5,band:8}},
+ {n:'流星號',k:'高速艇',need:50,cost:3800,s:[60,75,10],body:'#dff6f2',fin:'#2fb7a8',p:{r:1.35,H:16,nh:7,pw:1,nf:3,fl:2.8,fh:5,band:11}},
+ {n:'極光號',k:'重型運輸',need:100,cost:6500,s:[85,90,25],body:'#ece4ff',fin:'#8f6bff',p:{r:2.2,H:11,nh:5,pw:.55,nf:4,fl:2.2,fh:4,band:7,boost:1}}];
+const CATS=[
+ {k:'hull',n:'機體',t:'機體・中型'},
+ {k:'nose',n:'鼻錐',t:'鼻錐・中型',o:[['標準鼻錐 Mk1',0,0,[0,0,0]],['尖錐鼻錐 Mk2',20,450,[0,6,4]],['圓錐鼻錐 Mk3',40,900,[8,3,6]]]},
+ {k:'fins',n:'尾翼',t:'尾翼・中型',o:[['標準尾翼 Mk1',0,0,[0,0,0]],['大型三角翼 Mk2',30,600,[4,4,6]],['四片小翼 Mk3',60,1200,[6,8,8]]]},
+ {k:'engine',n:'引擎',t:'引擎・中型',o:[['全能引擎 Mk1',0,0,[0,0,0]],['離子引擎 Mk2',50,1500,[0,12,10]],['三連噴口 Mk3',80,2400,[14,6,14]]]},
+ {k:'paint',n:'塗裝',t:'塗裝',o:[['預設塗裝',0,0,[0,0,0]],['午夜藍',10,200,[0,0,2]],['熔岩紅',40,800,[0,0,4]],['白金',90,2600,[0,0,8]]]}];
+const PAINT=[null,['#2a3f8f','#ffd24a'],['#c8402a','#2b2f3a'],['#f4f1e6','#d4a73a']];
+const PRE={std:{nose:0,fins:0,engine:0,paint:0},fast:{nose:1,fins:1,engine:1,paint:1},heavy:{nose:2,fins:2,engine:2,paint:2}};
+let hull=0,pendHull=0,cat='engine',spin=true,busy=false,shop=[];
+const inst={nose:0,fins:0,engine:0,paint:0};let pend={...inst};
+const icons={hull:'<path d="M12 2c3 3 4 7 4 11v6H8v-6c0-4 1-8 4-11z"/><path d="M8 16l-3 4M16 16l3 4"/>',nose:'<path d="M12 3 6 15h12z"/><path d="M6 15v5h12v-5"/>',fins:'<path d="M10 4v16M10 9l-6 9h6M14 4v16M14 9l6 9h-6"/>',engine:'<path d="M8 3h8v6l3 9H5l3-9z"/><path d="M9 21h6"/>',paint:'<path d="M4 20c4 0 5-3 5-5l8-8a2 2 0 0 1 3 3l-8 8c-2 0-5 1-5 5"/>'};
+
+/* ---------- thumbnails ---------- */
+function thumb(c,i){
+ const met='<defs><linearGradient id="m'+c+i+'" x1="0" x2="1"><stop offset="0" stop-color="#4a5468"/><stop offset=".45" stop-color="#c9d2e2"/><stop offset="1" stop-color="#3a4254"/></linearGradient></defs>',M='url(#m'+c+i+')';
+ let g='';
+ if(c==='hull'){const h=HULLS[i];g=`<g transform="translate(40 60) scale(.3)">${hullArt(h,i)}</g>`}
+ if(c==='nose'){const d=[ 'M28 50 Q40 12 52 50Z','M30 52 L40 8 L50 52Z','M24 52 Q24 22 40 18 Q56 22 56 52Z'][i];g=`<path d="${d}" fill="${M}" stroke="#0b0f18"/><rect x="26" y="50" width="28" height="8" fill="#2a3346"/><rect x="26" y="52" width="28" height="2" fill="#5ac8ff" opacity=".7"/>`}
+ if(c==='fins'){const f=[ 'M30 20 V52 L16 56 L16 44Z','M30 14 V52 L8 58 L8 40Z','M30 30 V52 L20 54 L20 46Z'][i];g=`<rect x="30" y="10" width="20" height="46" rx="3" fill="${M}"/><path d="${f}" fill="#e8541c" stroke="#0b0f18"/><path d="${f}" fill="#e8541c" stroke="#0b0f18" transform="translate(80 0) scale(-1 1)"/>${i==2?'<rect x="37" y="34" width="6" height="22" fill="#c9431a"/>':''}`}
+ if(c==='engine'){g=i==2?[22,40,58].map(x=>`<path d="M${x-6} 18h12v10l4 22h-20l4-22z" fill="${M}" stroke="#0b0f18"/><ellipse cx="${x}" cy="50" rx="10" ry="3" fill="#ff9b4a" opacity=".85"/>`).join(''):`<rect x="26" y="12" width="28" height="14" rx="3" fill="${M}"/><path d="M28 26h24l8 26H20z" fill="${M}" stroke="#0b0f18"/><ellipse cx="40" cy="52" rx="20" ry="4" fill="${i?'#4fd1ff':'#ff9b4a'}" opacity=".9"/>${i?'<ellipse cx="40" cy="38" rx="17" ry="3" fill="none" stroke="#4fd1ff"/>':''}`}
+ if(c==='paint'){const p=PAINT[i]||[HULLS[hull].body,HULLS[hull].fin];g=`<circle cx="32" cy="34" r="18" fill="${p[0]}" stroke="#0b0f18"/><circle cx="50" cy="40" r="14" fill="${p[1]}" stroke="#0b0f18"/><path d="M20 26a14 14 0 0 1 10-8" stroke="#fff" stroke-opacity=".5" fill="none" stroke-width="2"/>`}
+ return `<svg class="th" viewBox="0 0 80 64" aria-hidden="true">${met}${g}</svg>`}
+function hullArt(r,k){const b=r.body,f=r.fin;
+ if(k==0)return `<path d="M-18 0V-90Q-18 -140 0 -160Q18 -140 18 -90V0Z" fill="${b}"/><path d="M-18 -28L-36 0H-18ZM18 -28L36 0H18Z" fill="${f}"/><rect x="-18" y="-70" width="36" height="8" fill="${f}"/>`;
+ if(k==1)return `<path d="M-12 0V-112L0 -172L12 -112V0Z" fill="${b}"/><path d="M-12 -34L-30 0H-12ZM12 -34L30 0H12Z" fill="${f}"/><rect x="-12" y="-84" width="24" height="7" fill="${f}"/>`;
+ return `<rect x="-40" y="-72" width="16" height="72" rx="3" fill="${f}"/><rect x="24" y="-72" width="16" height="72" rx="3" fill="${f}"/><path d="M-22 0V-100Q-22 -142 0 -152Q22 -142 22 -100V0Z" fill="${b}"/><rect x="-22" y="-66" width="44" height="9" fill="${f}"/>`}
+
+/* ---------- 2D 改裝台（SVG + CSS + JavaScript，不需 WebGL） ---------- */
+let api=null,holdSpin=false;
+function init2d(){
+ const holder=$('view'),NS='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','stage');svg.setAttribute('aria-hidden','true');holder.prepend(svg);
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let W=600,H=420,yaw=.35,vel=0,zoom=1,drag=null,flyX=0,scanY=null,scanHue=0;
+ let cfg=HULLS[0],mods={nose:0,fins:0,engine:0,paint:0},boxes={},sel=null;
+ const tw=[];const tween=(fn,ms)=>new Promise(r=>tw.push({t:performance.now(),ms:Math.max(1,ms),fn,r}));
+ /* ---- 機械臂：兩節臂，用簡單的兩段反向運動學求肘部位置 ---- */
+ const ARMS=[{base:[.97,.04],L:[.26,.24],bend:-1,rest:[.80,.26],tip:null,grip:1,cargo:true},
+             {base:[.03,.04],L:[.26,.24],bend:1,rest:[.20,.26],tip:null,grip:1},
+             {base:[.95,.99],L:[.22,.20],bend:1,rest:[.80,.76],tip:null,grip:1}];
+ ARMS.forEach((A,i)=>{A.tip=A.rest.slice();A.t0=i*2.1});
+ let sparkOn=false,cargoCol='#46d86a',busyArms=false;const sparks=[];
+ function params(){const p=Object.assign({},cfg.p),m=mods;
+  if(m.nose==1){p.pw=1;p.nh*=1.3}if(m.nose==2){p.pw=.4;p.nh*=.8}
+  if(m.fins==1){p.fl*=1.45;p.fh*=1.25}if(m.fins==2){p.nf=4;p.fl*=.85;p.fh*=.9}return p}
+ const pal=()=>{const pl=PAINT[mods.paint|0];return pl?{b:pl[0],a:pl[1]}:{b:cfg.body,a:cfg.fin}};
+ function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
+  const f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k);return`rgb(${f(r)},${f(g)},${f(b)})`}
+ /* 依照部件記錄外框（世界座標，y 向上） */
+ function mark(tag,x0,y0,x1,y1){const b=boxes[tag]||(boxes[tag]=[1e9,1e9,-1e9,-1e9]);
+  b[0]=Math.min(b[0],x0,x1);b[1]=Math.min(b[1],y0,y1);b[2]=Math.max(b[2],x0,x1);b[3]=Math.max(b[3],y0,y1)}
+ function rocketSVG(S){
+  const p=params(),c=pal(),out=[];boxes={};
+  const X=x=>(x*S).toFixed(1),Y=y=>(-y*S).toFixed(1);
+  const pts=a=>a.map(q=>X(q[0])+','+Y(q[1])).join(' ');
+  const len=p.H+p.nh;
+  /* 推進器（重型運輸） */
+  const boost=[];if(p.boost)for(const sx of[-1,1]){const a=yaw+(sx>0?0:Math.PI);boost.push({x:3.3*Math.cos(a),z:-3.3*Math.sin(a)})}
+  const boosterSVG=bz=>{const prof=[[0,0],[.9,0],[.9,8],[.6,9.6],[0,10.5]];const L=prof.map(q=>[bz.x-q[0],q[1]]),R=prof.slice().reverse().map(q=>[bz.x+q[0],q[1]]);
+   mark('body',bz.x-.9,0,bz.x+.9,10.5);return`<polygon points="${pts(L.concat(R))}" fill="url(#gB)"/>`};
+  /* 尾翼：每片翼依角度投影，背面的先畫 */
+  const fins=[];for(let i=0;i<p.nf;i++){const a=yaw+i/p.nf*Math.PI*2;fins.push({a,s:Math.sin(a),z:Math.cos(a)})}
+  const finSVG=f=>{const r=p.r*f.s,ext=p.fl*f.s;
+   if(Math.abs(ext)<.18){const w=.16;mark('fins',r-w,0,r+w,p.fh);return`<rect x="${X(r-w)}" y="${Y(p.fh)}" width="${(2*w*S).toFixed(1)}" height="${(p.fh*S).toFixed(1)}" fill="${shade(c.a,-.25)}"/>`}
+   const shp=[[r,p.fh],[r+ext,p.fh-.7*p.fh],[r+ext,0],[r,0]];mark('fins',r,0,r+ext,p.fh);
+   return`<polygon points="${pts(shp)}" fill="${shade(c.a,f.z>0?.08*f.z:-.35)}" stroke="${shade(c.a,-.45)}" stroke-width="1"/>`};
+  /* 引擎噴口 */
+  const bells=[];if(mods.engine==2){for(let i=0;i<3;i++){const a=i*2.094+yaw;bells.push({x:Math.cos(a)*p.r*.5,z:Math.sin(a)*p.r*.5,s:.55})}}else bells.push({x:0,z:0,s:mods.engine==1?1.3:1});
+  bells.sort((a,b)=>a.z-b.z);
+  const glow=mods.engine==1?'#4fd1ff':'#ff9b4a';
+  const bellSVG=b=>{const t=p.r*.35*b.s,bt=p.r*.6*b.s;mark('engine',b.x-bt,-1.75,b.x+bt,0);
+   return`<polygon points="${pts([[b.x-t,0],[b.x+t,0],[b.x+bt,-1.6],[b.x-bt,-1.6]])}" fill="url(#gD)"/><ellipse class="flm" cx="${X(b.x)}" cy="${Y(-1.65)}" rx="${(bt*S*.92).toFixed(1)}" ry="${(bt*S*.22).toFixed(1)}" fill="${glow}"/>`};
+  /* 依深度排列 */
+  boost.filter(b=>b.z<0).forEach(b=>out.push(boosterSVG(b)));
+  fins.filter(f=>f.z<0).forEach(f=>out.push(finSVG(f)));
+  bells.forEach(b=>out.push(bellSVG(b)));
+  if(mods.engine==1){out.push(`<ellipse cx="0" cy="${Y(-1.4)}" rx="${(p.r*.8*S).toFixed(1)}" ry="${(p.r*.18*S).toFixed(1)}" fill="none" stroke="#4fd1ff" stroke-width="2.5"/>`);mark('engine',-p.r*.8,-1.75,p.r*.8,0)}
+  /* 機身 */
+  out.push(`<rect x="${X(-p.r)}" y="${Y(p.H)}" width="${(2*p.r*S).toFixed(1)}" height="${(p.H*S).toFixed(1)}" fill="url(#gB)"/>`);mark('body',-p.r,0,p.r,p.H);
+  [[p.band,.9,'a'],[p.band+1.2,.12,'d'],[p.H*.35,.12,'d']].forEach(q=>out.push(`<rect x="${X(-p.r*1.01)}" y="${Y(q[0]+q[1]/2)}" width="${(2.02*p.r*S).toFixed(1)}" height="${Math.max(1.5,q[1]*S).toFixed(1)}" fill="${q[2]=='a'?'url(#gA)':'#1d2333'}"/>`));
+  /* 環繞機身的藍色面板：只畫朝向前方的 */
+  for(let i=0;i<10;i++){const a=yaw+i/10*Math.PI*2,z=Math.cos(a);if(z<=.05)continue;const x=Math.sin(a)*p.r,w=p.r*.5*z;
+   out.push(`<rect x="${X(x-w/2)}" y="${Y(p.H*.74)}" width="${(w*S).toFixed(1)}" height="${(p.H*.32*S).toFixed(1)}" fill="${shade('#5aa8d8',-.45+.55*z)}"/>`)}
+  /* 舷窗 */
+  {const z=Math.cos(yaw);if(z>.05){out.push(`<ellipse cx="${X(Math.sin(yaw)*p.r*.97)}" cy="${Y(p.H-2.2)}" rx="${(p.r*.28*z*S).toFixed(1)}" ry="${(p.r*.28*S).toFixed(1)}" fill="#223a6a" stroke="#4fa8ff" stroke-width="2"/>`)}}
+  /* 鼻錐 */
+  const nz=[];for(let i=0;i<=14;i++){const t=i/14;nz.push([p.r*Math.pow(Math.max(0,1-t*t),p.pw),p.H+p.nh*t])}
+  out.push(`<polygon points="${pts(nz.map(q=>[-q[0],q[1]]).concat(nz.slice().reverse()))}" fill="url(#gA)"/>`);mark('nose',-p.r,p.H,p.r,p.H+p.nh);
+  fins.filter(f=>f.z>=0).forEach(f=>out.push(finSVG(f)));
+  boost.filter(b=>b.z>=0).forEach(b=>out.push(boosterSVG(b)));
+  const defs=`<linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="${shade(c.b,-.55)}"/><stop offset=".38" stop-color="${shade(c.b,.25)}"/><stop offset=".62" stop-color="${c.b}"/><stop offset="1" stop-color="${shade(c.b,-.6)}"/></linearGradient>
+<linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="${shade(c.a,-.5)}"/><stop offset=".4" stop-color="${shade(c.a,.25)}"/><stop offset="1" stop-color="${shade(c.a,-.55)}"/></linearGradient>
+<linearGradient id="gD" x1="0" x2="1"><stop offset="0" stop-color="#0d111b"/><stop offset=".45" stop-color="#4a5468"/><stop offset="1" stop-color="#0d111b"/></linearGradient>`;
+  return{defs,body:out.join(''),len}}
+ function armSVG(A){const bx=A.base[0]*W,by=A.base[1]*H,tx=A.tip[0]*W,ty=A.tip[1]*H,L1=A.L[0]*H,L2=A.L[1]*H;
+  let dx=tx-bx,dy=ty-by,d=Math.min(Math.hypot(dx,dy),L1+L2-1);const ang=Math.atan2(dy,dx);
+  const a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(L1*L1-a*a,0));
+  const ex=bx+Math.cos(ang)*a-Math.sin(ang)*h*A.bend,ey=by+Math.sin(ang)*a+Math.cos(ang)*h*A.bend;
+  const wx=bx+Math.cos(ang)*d,wy=by+Math.sin(ang)*d,ha=Math.atan2(wy-ey,wx-ex)*180/Math.PI;
+  const seg=(x1,y1,x2,y2,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7a5a08" stroke-width="${w+3}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f0b81c" stroke-width="${w}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff6d0" stroke-opacity=".35" stroke-width="${w*.25}" stroke-linecap="round"/>`;
+  const j=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1c2029" stroke="#f0b81c" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r*.4}" fill="#d8dde6"/>`;
+  const g=A.grip,f=(s)=>`<path d="M0 0 L${10+8*g} ${s*(8+10*g)} L${22} ${s*(4+8*g)}" fill="none" stroke="#f0b81c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const cargo=A.cargo&&A.cargoOn?`<rect x="16" y="-9" width="18" height="18" rx="3" fill="${cargoCol}" stroke="#0b0f18"/>`:'';
+  return`<g>${seg(bx,by,ex,ey,16)}${seg(ex,ey,wx,wy,12)}${j(bx,by,15)}${j(ex,ey,11)}
+<g transform="translate(${wx.toFixed(1)} ${wy.toFixed(1)}) rotate(${ha.toFixed(1)})"><rect x="-4" y="-9" width="14" height="18" rx="3" fill="#1c2029"/>${f(-1)}${f(1)}${cargo}<circle cx="6" cy="-12" r="3" fill="#7fe3ff"/></g></g>`}
+ function draw(now){
+  const S=scl();
+  const r=rocketSVG(S),cx=W/2+flyX*W,cy=H*.5+(r.len/2-1)*S;
+  let sb='';
+  if(sel&&boxes[sel]&&!busyArms){const b=boxes[sel],pad=.35;
+   const x0=cx+(b[0]-pad)*S,x1=cx+(b[2]+pad)*S,y0=cy-(b[3]+pad)*S,y1=cy-(b[1]-pad)*S;
+   sb=`<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${(y1-y0).toFixed(1)}" fill="none" stroke="#46d86a" stroke-width="1.5"/>`;
+   const tag=$('tag');tag.style.left=((x0+x1)/2)+'px';tag.style.top=y0+'px'}
+  let sc='';if(scanY!==null){const y=cy-(-1.5+scanY*(r.len+1.5))*S,rx=params().r*1.9*S;sc=`<ellipse cx="${cx}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx*.22).toFixed(1)}" fill="none" stroke="hsl(130 70% ${45+20*Math.sin(scanHue)}%)" stroke-width="3"/>`}
+  const sp=sparks.map(s=>`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r}" fill="#ffc070" opacity="${s.life.toFixed(2)}"/>`).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<defs>${r.defs}<radialGradient id="gF"><stop offset="0" stop-color="#9fc2ff" stop-opacity=".18"/><stop offset="1" stop-color="#9fc2ff" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="${W/2}" cy="${(cy+2.2*S).toFixed(1)}" rx="${(9*S).toFixed(1)}" ry="${(1.6*S).toFixed(1)}" fill="url(#gF)"/>
+${ARMS.filter((_,i)=>i===1).map(armSVG).join('')}
+<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})">${r.body}</g>${sb}${sc}
+${ARMS.filter((_,i)=>i!==1).map(armSVG).join('')}${sp}`}
+ function scl(){return Math.min(W*1.3,H)/26*zoom*(cfg===HULLS[1]?.85:1)}
+ let last=performance.now(),clk=0;
+ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!tw.length&&!holder.offsetWidth)return;clk+=dt; /* 分頁隱藏時不重繪 */
+  for(let i=tw.length;i--;){const k=tw[i],u=Math.min(1,(now-k.t)/k.ms);k.fn(u);if(u>=1){tw.splice(i,1);k.r()}}
+  if(drag===null){vel*=.92;yaw+=vel+(spin&&!holdSpin&&!reduce?dt*.5:0)}
+  if(!busyArms&&!reduce)ARMS.forEach(A=>{A.tip=[A.rest[0]+Math.sin(clk*.6+A.t0)*.01,A.rest[1]+Math.cos(clk*.5+A.t0)*.01]});
+  if(sparkOn){const heads=ARMS.map(A=>[A.tip[0]*W,A.tip[1]*H]);for(let i=0;i<4;i++){const h=heads[(Math.random()*3)|0];sparks.push({x:h[0],y:h[1],vx:(Math.random()-.5)*5,vy:-Math.random()*4,r:1+Math.random()*1.6,life:1})}}
+  for(let i=sparks.length;i--;){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.25;s.life-=dt*1.6;if(s.life<=0)sparks.splice(i,1)}
+  draw(now)}
+ function rs(){W=holder.clientWidth||600;H=holder.clientHeight||420}
+ new ResizeObserver(rs).observe(holder);rs();requestAnimationFrame(loop);
+ holder.addEventListener('pointerdown',e=>{drag=e.clientX;try{holder.setPointerCapture(e.pointerId)}catch(x){}});
+ holder.addEventListener('pointermove',e=>{if(drag!==null){vel=(e.clientX-drag)*.012;yaw+=vel;drag=e.clientX}});
+ holder.addEventListener('pointerup',()=>drag=null);holder.addEventListener('pointercancel',()=>drag=null);
+ holder.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(1.6,Math.max(.6,zoom*(e.deltaY>0?.92:1.08)))},{passive:false});
+ const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+ function partPoint(want){const b=boxes[want||'body'];if(!b)return[.5,.5];const S=scl(),len=params().H+params().nh,cy=H*.5+(len/2-1)*S;
+  return[(W/2+(b[0]+b[2])/2*S)/W,(cy-(b[1]+b[3])/2*S)/H]}
+ function moveAll(tg,ms){const from=ARMS.map(A=>A.tip.slice());return tween(u=>{const e=ease(u);ARMS.forEach((A,i)=>{A.tip=[from[i][0]+(tg[i][0]-from[i][0])*e,from[i][1]+(tg[i][1]-from[i][1])*e]})},ms)}
+ return{
+  set(c,m){cfg=c;mods=Object.assign({},m);sel=cat==='hull'||cat==='paint'?null:cat},
+  frameBox(){sel=cat==='hull'||cat==='paint'?null:cat},
+  async install(want,apply,k,col){busyArms=true;cargoCol='#'+col.toString(16).padStart(6,'0');ARMS[0].cargoOn=true;
+   const P=partPoint(want);
+   await moveAll([[P[0]+.05,P[1]-.02],[P[0]-.06,P[1]-.05],[P[0]+.03,P[1]+.06]],1000*k);
+   await tween(u=>ARMS.forEach(A=>A.grip=1-u*.85),350*k);sparkOn=!reduce;
+   await tween(u=>{if(u>.5&&ARMS[0].cargoOn){ARMS[0].cargoOn=false;apply()}},1300*k);
+   sparkOn=false;await tween(u=>ARMS.forEach(A=>A.grip=.15+u*.85),350*k);
+   await moveAll(ARMS.map(A=>A.rest.slice()),800*k);busyArms=false},
+  async scan(k){scanY=0;await tween(u=>{scanY=u;scanHue=u*40},1400*k);scanY=null},
+  fly(out,k){return tween(u=>{const e=out?u*u*u:1-Math.pow(1-u,3);flyX=out?e*.8:-.8+.8*e},900*k)}}
+}
+try{api=init2d()}catch(e){$('view').insertAdjacentHTML('beforeend','<p style="position:absolute;inset:40% 16px auto;text-align:center;color:#8a95ab">預覽載入失敗；下方零件仍可選擇。</p>')}
+
+/* ---------- UI ---------- */
+const optOf=(k,i)=>CATS.find(c=>c.k===k).o[i];
+const preview=()=>api&&api.set(HULLS[pendHull],pend);
+function cost(){let c=pendHull!==hull?HULLS[pendHull].cost:0;for(const k in pend)if(pend[k]!==inst[k])c+=optOf(k,pend[k])[2];return c}
+function locks(){const l=[];if(HULLS[pendHull].need>DONE)l.push([HULLS[pendHull].n,HULLS[pendHull].need]);for(const k in pend){const o=optOf(k,pend[k]);if(o[1]>DONE)l.push([o[0],o[1]])}return l}
+const changed=()=>pendHull!==hull||Object.keys(pend).some(k=>pend[k]!==inst[k]);
+function stats(){const h=HULLS[pendHull].s.slice();for(const k in pend){const b=optOf(k,pend[k])[3];h[0]+=b[0];h[1]+=b[1];h[2]+=b[2]}return h}
+function render(){
+ $('hull').innerHTML=HULLS.map((h,i)=>`<option value="${i}" ${i===pendHull?'selected':''}>${h.n} – ${h.k}${h.need>DONE?'（需 '+h.need+' 件任務）':''}</option>`).join('');
+ $('cats').innerHTML=CATS.map(c=>`<button class="cat" role="tab" aria-selected="${c.k===cat}" data-k="${c.k}" title="${c.n}" aria-label="${c.n}"><svg viewBox="0 0 24 24">${icons[c.k]}</svg></button>`).join('');
+ const C=CATS.find(c=>c.k===cat);$('ctitle').textContent=C.t;
+ const q=$('q').value.trim();
+ const items=cat==='hull'?HULLS.map((h,i)=>({i,n:h.n+' '+h.k,need:h.need,cost:h.cost,cur:i===hull,sel:i===pendHull})):C.o.map((o,i)=>({i,n:o[0],need:o[1],cost:o[2],cur:inst[cat]===i&&pendHull===hull,sel:pend[cat]===i}));
+ $('grid').innerHTML=items.filter(it=>!q||it.n.includes(q)).map(it=>{const lk=it.need>DONE;
+  return `<button class="pc ${lk?'lk':''}" aria-pressed="${it.sel}" data-i="${it.i}"><span class="mk"></span>${thumb(cat,it.i)}${it.cur?'<span class="ok" aria-label="已安裝"></span>':''}<b>${it.n}</b><small>${lk?'需 '+it.need+' 件任務':it.cost?fmt(it.cost)+' 點':'免費'}</small></button>`}).join('')||'<p style="grid-column:1/-1;color:var(--mute);font-size:12px;margin:6px 0">找不到符合的零件</p>';
+ const H=HULLS[pendHull];
+ $('rname').textContent=($('rn').checked&&$('preset').value?$('preset').selectedOptions[0].text+'・':'')+H.n;
+ let total=H.cost;for(const k in pend)total+=optOf(k,pend[k])[2];$('rval').textContent=fmt(total)+' 點';
+ const line=(n,v,chg)=>`<div class="li ${chg?'chg':''}"><i>＋</i><span>${n}</span><span>${v?fmt(v)+' 點':'—'}</span></div>`;
+ let L='<div class="sec">機體</div>'+line('1x '+H.n+' 機身',H.cost,pendHull!==hull);
+ CATS.slice(1).forEach(c=>{const o=c.o[pend[c.k]];L+=`<div class="sec">${c.n}</div>`+line((c.k==='fins'?(pend.fins==2?'4x ':'3x '):'1x ')+o[0],o[2],pend[c.k]!==inst[c.k])});
+ L+='<div class="sec">軟體</div>'+line('1x 任務追蹤電腦 Mk2',0,0)+line('1x 長程掃描軟體 Mk1',0,0);
+ $('list').innerHTML=L;
+ $('shop').innerHTML=shop.length?shop.map(s=>`<div>・${s}</div>`).join(''):'— 無 —';
+ const c=cost(),lk=locks(),poor=c>PTS;
+ const W=[];if(lk.length)W.push('部分零件尚未解鎖，完成更多任務後才能安裝。');if(poor)W.push('燃料點數不足，無法支付本次改裝。');if(changed()&&!shop.length)W.push('目前的改裝尚未加入待辦清單。');
+ $('warn').hidden=!W.length;$('wmsg').innerHTML=W.map(w=>`<p>${w}</p>`).join('');
+ $('miss').innerHTML=lk.length||poor?'<b>缺少資源</b>'+lk.map(l=>`<div class="mr"><span>${l[0]}</span><span>還差 ${l[1]-DONE} 件任務</span></div>`).join('')+(poor?`<div class="mr"><span>燃料點數</span><span>${fmt(c-PTS)}</span></div>`:''):'';
+ $('miss').hidden=!(lk.length||poor);
+ $('o1').textContent=busy?'1':'0';$('o2').textContent=DONE+' 件';$('o3').textContent=fmt(c)+' 點';$('o4').textContent=fmt(PTS)+' 點';
+ $('o5').textContent=fmt(PTS-c)+' 點';$('o5r').classList.toggle('neg',PTS-c<0);
+ $('ok').disabled=$('bSave').disabled=busy||!changed()||lk.length>0||poor;$('cancel').disabled=busy||!changed();
+ $('ok').textContent=busy?'改裝中…':'確認改裝';
+ const s=stats(),b=HULLS[hull].s.slice();for(const k in inst){const x=optOf(k,inst[k])[3];b[0]+=x[0];b[1]+=x[1];b[2]+=x[2]}
+ [0,1,2].forEach(i=>{const e=$('s'+(i+1));e.style.width=Math.min(100,s[i])+'%';e.classList.toggle('up',s[i]>b[i]);$('t'+(i+1)).textContent=i==2?'+'+s[i]+'%':s[i]});
+ const tg=$('tag');tg.hidden=!api||cat==='hull'||cat==='paint';tg.textContent=C.n;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.k;render();$('cats').querySelector('[data-k="'+cat+'"]').focus({preventScroll:true});api&&api.frameBox()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b||busy)return;const i=+b.dataset.i;
+ if(cat==='hull'){pendHull=i}else pend[cat]=i;$('preset').value='';render();const n=$('grid').querySelector('[data-i="'+i+'"]');if(n)n.focus({preventScroll:true});preview()});
+$('hull').addEventListener('change',e=>{if(busy)return;pendHull=+e.target.value;render();preview()});
+$('preset').addEventListener('change',e=>{const p=PRE[e.target.value];if(!p||busy)return;pend={...p};render();preview()});
+$('q').addEventListener('input',render);$('qx').onclick=()=>{$('q').value='';render()};
+$('rn').onchange=render;
+$('bSpin').onclick=()=>{spin=!spin;$('bSpin').setAttribute('aria-pressed',spin)};
+const revert=()=>{if(busy)return;pend={...inst};pendHull=hull;$('preset').value='';render();preview()};
+$('bUndo').onclick=()=>{const c=changed();revert();toast(c?'已還原變更':'沒有需要還原的變更')};$('cancel').onclick=()=>{revert();toast('已取消變更')};
+$('showStats').onchange=e=>$('stats').classList.toggle('on',e.target.checked);
+$('addShop').onclick=()=>{if(!changed()){toast('沒有需要加入的變更');return}const lk=locks();
+ shop.push(HULLS[pendHull].n+'改裝'+(lk.length?'（待解鎖）':'')+'：'+fmt(cost())+' 點');render();toast('已加入待辦清單')};
+async function commit(){if($('ok').disabled)return;busy=true;render();
+ const k=matchMedia('(prefers-reduced-motion:reduce)').matches?.01:1,c=cost();
+ if(api){holdSpin=true;const keep=cat;
+  if(pendHull!==hull){await api.fly(true,k);api.set(HULLS[pendHull],inst);await api.fly(false,k)}else api.set(HULLS[pendHull],inst);
+  const cur={...inst},cols={nose:0xe8541c,fins:0xe8541c,engine:0x4fd1ff,paint:0xf2c230};
+  for(const kk of ['nose','fins','engine','paint']){if(pend[kk]===cur[kk])continue;
+   cat=kk;render();api.frameBox();$('toast').textContent='機械臂正在安裝：'+optOf(kk,pend[kk])[0];$('toast').classList.add('on');
+   await api.install(kk==='paint'?null:kk,()=>{cur[kk]=pend[kk];api.set(HULLS[pendHull],cur)},k,cols[kk])}
+  $('toast').classList.remove('on');await api.scan(k);cat=keep;holdSpin=false}
+ hull=pendHull;Object.assign(inst,pend);PTS-=c;shop=[];busy=false;render();toast('改裝完成，已扣除 '+fmt(c)+' 點');parent.postMessage({garage:{hullIdx:hull,inst:{...inst},hull:hull?HULLS[hull].n:null,parts:['nose','fins','engine','paint'].filter(k=>inst[k]>0).map(k=>optOf(k,inst[k])[0]),points:PTS}},'*')}
+$('ok').onclick=commit;$('bSave').onclick=commit;
+render();preview();
+addEventListener('message',e=>{
+ if(e.source!==parent||(location.protocol!=='file:'&&e.origin!==location.origin))return; /* 只收上層同站頁面；直接開檔時沒有來源名稱可比對 */
+ const d=e.data&&e.data.cfg;if(!d)return;
+ if(Number.isFinite(d.points))PTS=Math.max(0,d.points);
+ if(Number.isFinite(d.done))DONE=Math.max(0,d.done);
+ if(busy)return;
+ let moved=false;
+ if(HULLS[d.hull]&&d.hull!==hull){hull=d.hull;moved=true}
+ for(const k in inst){const v=d.inst&&d.inst[k];if(Number.isInteger(v)&&v!==inst[k]&&optOf(k,v)){inst[k]=v;moved=true}}
+ if(moved){pend={...inst};pendHull=hull} /* 已安裝的零件真的變了才重設，保留還沒確認的選擇 */
+ render();preview();
+});
+parent.postMessage({ready:1},"*");
+const sh=()=>parent.postMessage({gh:document.body.getBoundingClientRect().height},"*");addEventListener('load',sh);if(window.ResizeObserver)new ResizeObserver(sh).observe(document.body);
+}
+</script>
+</body>
+</html>
